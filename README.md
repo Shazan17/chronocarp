@@ -127,7 +127,7 @@ Bites per hour, busiest times of day, best baits, a bite map and the full histor
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/run-simulator.gif" width="45%" alt="Run simulator">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/simulator-run.gif" width="45%" alt="Run simulator">
   &nbsp;&nbsp;
   <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/schedule-run.png" width="45%" alt="Scheduling a run">
 </p>
