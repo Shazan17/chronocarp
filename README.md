@@ -73,6 +73,16 @@
   </tr>
 </table>
 
+## 🎣 Single bait or combo
+
+Pick from a library of boilies, pop-ups, wafters, hookbaits and more, or build your own **combo of up to 3 baits** (snowman, multi-bait stringers…) and save it for next time. Chronocarp estimates how long each bait keeps attracting fish **from the water temperature**, and shows on every rod how much effectiveness it has left.
+
+<p align="center">
+  <img src="docs/screens/bait-single.png" width="31%" alt="Single bait picker">
+  <img src="docs/screens/bait-combo.png" width="31%" alt="Building a combo of three baits">
+  <img src="docs/screens/bait-on-rod.png" width="31%" alt="Bait effectiveness shown on each rod">
+</p>
+
 ## 😂 Just for fun
 
 <table>
