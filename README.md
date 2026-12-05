@@ -84,9 +84,29 @@ Pick from a library of boilies, pop-ups, wafters, hookbaits and more, or build y
 
 <br>
 
+## 🐟 Log every catch
+
+When an alarm goes off, mark the bite as landed or lost and record what was on the end:
+
+- **Species:** carp, grass carp, catfish, barbel, tench, sturgeon or other.
+- **Carp type:** common, mirror, fully scaled, linear, leather, koi or ghost.
+- **Weight** in kg.
+- **Photo**, taken there and then or picked from your gallery.
+- **Location:** tap on the satellite map where your bait was.
+
+Every catch is saved with its rod, time and bait, and appears in your history and stats.
+
+<br>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/catch.png" width="45%" alt="Logging a catch">
+</p>
+
+<br>
+
 ## 📊 Stats that answer questions
 
-Bites per hour, busiest times of day, best baits, a bite map and the full history of every session. Add your catches with photo, weight and the spot on the map.
+Bites per hour, busiest times of day, best baits, a bite map and the full history of every session.
 
 <br>
 
@@ -100,16 +120,16 @@ Bites per hour, busiest times of day, best baits, a bite map and the full histor
 
 ## 😂 Just for fun
 
-**Run simulator.** Press and hold to fake a screaming run on a Delkim, Fox, Nash, Sonik or ATT, with the right sound, flashing LEDs and vibration. Or schedule it: black screen, phone hidden next to your mate… and the alarm goes off on its own.
+**Run simulator.** Press and hold to fake a screaming run on a Delkim, Fox, Nash, Sonik or ATT, with the right sound, flashing LEDs and vibration.
 
-**Blank diploma.** Fished for hours and got nothing? Chronocarp signs, stamps and applauds your official Blank Diploma, with your category and an official excuse, ready to share with the group chat.
+**Scheduled run.** Choose when it goes off (from 15 seconds to 10 minutes, or at random) and how strong it is: a twitch, a run or a full screamer. The screen goes black, you hide the phone next to your mate, and the alarm goes off on its own and keeps going until you double-tap to stop it.
 
 <br>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/simulator.gif" width="45%" alt="Run simulator">
   &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/diploma.gif" width="45%" alt="Blank diploma">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/schedule-run.png" width="45%" alt="Scheduling a run">
 </p>
 
 <br>
