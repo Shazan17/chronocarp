@@ -24,12 +24,14 @@
 
 ## 🧭 Full logbook or just timers
 
-The first time you open Chronocarp you choose how to use it. **Fishing logbook** gives you everything: baits, flavours, weather, carp activity, catches with photo and map, history and stats. **Simple** keeps only the rod timers: start, pause and log bites. You can switch at any time in Settings.
+The first time you open Chronocarp you choose how to use it. **Fishing logbook** gives you everything: baits, flavours, weather, carp activity, catches with photo and map, history and stats. **Simple** keeps only the rod timers: start, pause and log bites. You can switch at any time in Settings, and nothing is deleted: your sessions, bites and catches stay saved.
 
 <br>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/welcome.png" width="45%" alt="Fishing logbook or simple mode">
+  &nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/settings-mode.png" width="45%" alt="Switching mode in Settings">
 </p>
 
 <br>
