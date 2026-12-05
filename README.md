@@ -29,9 +29,8 @@ The first time you open Chronocarp you choose how to use it. **Fishing logbook**
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/welcome.png" width="45%" alt="Fishing logbook or simple mode">
-  &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/settings-mode.png" width="45%" alt="Switching mode in Settings">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/welcome.png" width="300" alt="Fishing logbook or simple mode">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/settings-mode.png" width="300" alt="Switching mode in Settings">
 </p>
 
 <br>
@@ -45,9 +44,8 @@ Hit **BITE** and the bite is saved with the time, the rod and the bait. Noticed 
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/rods.png" width="45%" alt="Rod timers">
-  &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/bite-time.png" width="45%" alt="Delayed bite logging">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/rods.png" width="300" alt="Rod timers">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/bite-time.png" width="300" alt="Delayed bite logging">
 </p>
 
 <br>
@@ -63,9 +61,8 @@ A live notification shows every rod's timer, with a **BITE** button per rod, so 
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/alarms.png" width="45%" alt="Choose your bite alarm">
-  &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/alarms-all.png" width="45%" alt="All available bite alarms">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/alarms.png" width="300" alt="Choose your bite alarm">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/alarms-all.png" width="300" alt="All available bite alarms">
 </p>
 
 <br>
@@ -77,9 +74,8 @@ Pick from a library of boilies, pop-ups, wafters, hookbaits and more, or build y
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/bait-combo.png" width="45%" alt="Building a combo of three baits">
-  &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/bait-on-rod.png" width="45%" alt="Bait effectiveness shown on each rod">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/bait-combo.png" width="300" alt="Building a combo of three baits">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/bait-on-rod.png" width="300" alt="Bait effectiveness shown on each rod">
 </p>
 
 <br>
@@ -99,9 +95,8 @@ Every catch is saved with its rod, time and bait, and appears in your history an
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/catch-details.png" width="45%" alt="Species, carp type and weight">
-  &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/catch-photo-map.png" width="45%" alt="Catch photo and bait position on the map">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/catch-details.png" width="300" alt="Species, carp type and weight">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/catch-photo-map.png" width="300" alt="Catch photo and bait position on the map">
 </p>
 
 <br>
@@ -113,9 +108,8 @@ Bites per hour, busiest times of day, best baits, a bite map and the full histor
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/stats.png" width="45%" alt="Statistics">
-  &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/history.png" width="45%" alt="Session history">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/stats.png" width="300" alt="Statistics">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/history.png" width="300" alt="Session history">
 </p>
 
 <br>
@@ -129,9 +123,8 @@ Bites per hour, busiest times of day, best baits, a bite map and the full histor
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/simulator-run.gif" width="45%" alt="Run simulator">
-  &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/schedule-run.png" width="45%" alt="Scheduling a run">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/simulator-run.gif" width="300" alt="Run simulator">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/schedule-run.png" width="300" alt="Scheduling a run">
 </p>
 
 <br>
