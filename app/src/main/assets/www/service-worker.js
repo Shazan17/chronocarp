@@ -5,7 +5,7 @@
    Al publicar cambios, sube el número de CACHE_VERSION.
    ========================================================= */
 
-const CACHE_VERSION = 'chronocarp-v137';
+const CACHE_VERSION = 'chronocarp-v138';
 
 const APP_FILES = [
   './',

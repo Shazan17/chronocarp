@@ -3471,7 +3471,7 @@
   }
 
   /* ---------- Diploma de bolo: sesión guardada sin ninguna picada ---------- */
-  const BOLO_MIN_MS = 0;            // PRUEBAS: sin duración mínima (lo normal: 30 * 60000, media hora)
+  const BOLO_MIN_MS = 30 * 60000;   // el diploma sale en sesiones de al menos media hora sin picadas
   const BOLO_EXCUSES = ['La presión estaba cayendo.', 'Ayer estaban comiendo.', 'El viento venía del lado malo.', 'La luna no acompañaba.',
     'Había demasiado cebo en el agua.', 'Estaban todas en la otra orilla.', 'El agua estaba demasiado fría.', 'Los de al lado hacían demasiado ruido.',
     'Acaban de desovar y no tienen hambre.', 'Han soltado agua de la presa.', 'El agua estaba demasiado clara.', 'Con luna llena comen cuando les da la gana.',
