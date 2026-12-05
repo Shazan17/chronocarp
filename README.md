@@ -98,7 +98,7 @@ Every catch is saved with its rod, time and bait, and appears in your history an
 
 ## 📊 Stats that answer questions
 
-Bites per hour, busiest times of day, best baits, a bite map and the full history of every session.
+Bites per hour, your most productive bait, the busiest time of day and the water temperature with the most runs. Catches, landing rate, total and average weight and your biggest fish. Which baits, combos and flavours really produce, a bite map and the full history of every session.
 
 <br>
 
