@@ -56,12 +56,16 @@ Hit **BITE** and the bite is saved with the time, the rod and the bait. Noticed 
 
 Each rod shows the alarm you actually use (Delkim, Fox, Nash, Sonik or ATT) with your LED colour. The beep is modelled on recordings of the real alarms, in 5 pitches.
 
+There are 18 models from 5 brands so far, and more alarms and new brands will keep being added in future updates.
+
 A live notification shows every rod's timer, with a **BITE** button per rod, so you can log a run without unlocking the phone.
 
 <br>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/alarms.png" width="45%" alt="Choose your bite alarm">
+  &nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/alarms-all.png" width="45%" alt="All available bite alarms">
 </p>
 
 <br>
