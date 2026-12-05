@@ -22,6 +22,18 @@
 
 <br>
 
+## 🧭 Full logbook or just timers
+
+The first time you open Chronocarp you choose how to use it. **Fishing logbook** gives you everything: baits, flavours, weather, carp activity, catches with photo and map, history and stats. **Simple** keeps only the rod timers: start, pause and log bites. You can switch at any time in Settings.
+
+<br>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/welcome.png" width="45%" alt="Fishing logbook or simple mode">
+</p>
+
+<br>
+
 ## ⏱️ A timer for every rod
 
 Up to 10 rods, each with its own timer. Start, pause, recast and reset with one tap. Times keep running even if the phone is locked or the app is closed.
@@ -48,8 +60,6 @@ A live notification shows every rod's timer, with a **BITE** button per rod, so 
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/alarms.png" width="45%" alt="Choose your bite alarm">
-  &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/welcome.png" width="45%" alt="Fishing logbook or simple mode">
 </p>
 
 <br>
