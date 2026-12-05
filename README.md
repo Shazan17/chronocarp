@@ -59,7 +59,7 @@ A live notification shows every rod's timer, with a **BITE** button per rod, so 
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/alarms.png" width="640" alt="Choose your bite alarm / All available bite alarms">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/alarms.gif" width="640" alt="Choose your bite alarm / All available bite alarms">
 </p>
 
 <br>
@@ -71,7 +71,7 @@ Pick from a library of boilies, pop-ups, wafters, hookbaits and more, or build y
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/baits.png" width="640" alt="Building a combo of three baits / Bait effectiveness shown on each rod">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/baits.gif" width="640" alt="Building a combo of three baits / Bait effectiveness shown on each rod">
 </p>
 
 <br>
@@ -91,7 +91,7 @@ Every catch is saved with its rod, time and bait, and appears in your history an
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/catch.gif" width="640" alt="Species, carp type and weight / Catch photo and bait position on the map">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/catch-history.gif" width="640" alt="Logging a catch / The catch in your history">
 </p>
 
 <br>
@@ -103,7 +103,7 @@ Bites per hour, busiest times of day, best baits, a bite map and the full histor
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/stats.png" width="640" alt="Statistics / Session history">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/stats-charts.png" width="640" alt="Statistics / Flavours, time of day and water temperature">
 </p>
 
 <br>
