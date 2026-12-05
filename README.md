@@ -29,8 +29,7 @@ The first time you open Chronocarp you choose how to use it. **Fishing logbook**
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/welcome.png" width="300" hspace="6" vspace="6" alt="Fishing logbook or simple mode">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/settings-mode.png" width="300" hspace="6" vspace="6" alt="Switching mode in Settings">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/mode.png" width="640" alt="Fishing logbook or simple mode / Switching mode in Settings">
 </p>
 
 <br>
@@ -44,8 +43,7 @@ Hit **BITE** and the bite is saved with the time, the rod and the bait. Noticed 
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/rods.png" width="300" hspace="6" vspace="6" alt="Rod timers">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/bite-time.png" width="300" hspace="6" vspace="6" alt="Delayed bite logging">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/timers.png" width="640" alt="Rod timers / Delayed bite logging">
 </p>
 
 <br>
@@ -61,8 +59,7 @@ A live notification shows every rod's timer, with a **BITE** button per rod, so 
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/alarms.png" width="300" hspace="6" vspace="6" alt="Choose your bite alarm">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/alarms-all.png" width="300" hspace="6" vspace="6" alt="All available bite alarms">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/alarms.png" width="640" alt="Choose your bite alarm / All available bite alarms">
 </p>
 
 <br>
@@ -74,8 +71,7 @@ Pick from a library of boilies, pop-ups, wafters, hookbaits and more, or build y
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/bait-combo.png" width="300" hspace="6" vspace="6" alt="Building a combo of three baits">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/bait-on-rod.png" width="300" hspace="6" vspace="6" alt="Bait effectiveness shown on each rod">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/baits.png" width="640" alt="Building a combo of three baits / Bait effectiveness shown on each rod">
 </p>
 
 <br>
@@ -95,8 +91,7 @@ Every catch is saved with its rod, time and bait, and appears in your history an
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/catch-details.png" width="300" hspace="6" vspace="6" alt="Species, carp type and weight">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/catch-photo-map.png" width="300" hspace="6" vspace="6" alt="Catch photo and bait position on the map">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/catch.png" width="640" alt="Species, carp type and weight / Catch photo and bait position on the map">
 </p>
 
 <br>
@@ -108,8 +103,21 @@ Bites per hour, busiest times of day, best baits, a bite map and the full histor
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/stats.png" width="300" hspace="6" vspace="6" alt="Statistics">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/history.png" width="300" hspace="6" vspace="6" alt="Session history">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/stats.png" width="640" alt="Statistics / Session history">
+</p>
+
+<br>
+
+## 📤 Share and back up
+
+**Share your session.** One tap turns the session into a clean summary card: hours fished, every bite with its time, rod, catch and weight, and the baits and flavours that produced. Send it to the group chat or post it anywhere.
+
+**Back up your data.** Save a copy of all your sessions, bites, catches and photos to Google Drive, Dropbox, OneDrive, your phone or anywhere you like. Restore it on a new phone or after reinstalling and everything is back.
+
+<br>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/share-backup.png" width="640" alt="Session summary / Backup">
 </p>
 
 <br>
@@ -123,8 +131,7 @@ Bites per hour, busiest times of day, best baits, a bite map and the full histor
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/simulator-run.gif" width="300" hspace="6" vspace="6" alt="Run simulator">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/schedule-run.png" width="300" hspace="6" vspace="6" alt="Scheduling a run">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/fun.gif" width="640" alt="Run simulator / Scheduling a run">
 </p>
 
 <br>
