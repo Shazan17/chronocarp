@@ -99,7 +99,9 @@ Every catch is saved with its rod, time and bait, and appears in your history an
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/catch.png" width="45%" alt="Logging a catch">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/catch-details.png" width="45%" alt="Species, carp type and weight">
+  &nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/catch-photo-map.png" width="45%" alt="Catch photo and bait position on the map">
 </p>
 
 <br>
