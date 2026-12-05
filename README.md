@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Shazan17/chronocarp/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Shazan17/chronocarp?style=for-the-badge&color=22c55e&labelColor=111111"></a>
+  <a href="https://github.com/Shazan17/chronocarp/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/Shazan17/chronocarp?include_prereleases&style=for-the-badge&color=22c55e&labelColor=111111"></a>
   <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-22c55e?style=for-the-badge&logo=android&logoColor=white&labelColor=111111">
   <img alt="11 languages" src="https://img.shields.io/badge/languages-11-f2f2f2?style=for-the-badge&labelColor=111111">
 </p>
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Shazan17/chronocarp/releases/latest"><img alt="Download the APK" src="https://img.shields.io/badge/Download%20the%20APK-22c55e?style=for-the-badge&logo=android&logoColor=white"></a>
+  <a href="https://github.com/Shazan17/chronocarp/releases"><img alt="Download the APK" src="https://img.shields.io/badge/Download%20the%20APK-22c55e?style=for-the-badge&logo=android&logoColor=white"></a>
 </p>
 
 ---
@@ -75,7 +75,7 @@ No account and no ads. Your data stays on your phone, and you can back it up to 
 
 ## ⬇️ Download & install
 
-1. Download the latest **Chronocarp-x.y.z.apk** from [Releases](https://github.com/Shazan17/chronocarp/releases/latest).
+1. Download the latest **Chronocarp-x.y.z.apk** from [Releases](https://github.com/Shazan17/chronocarp/releases).
 2. Open it on your phone. If Android asks, allow installing apps from this source (your browser or file manager).
 3. Done. The app checks GitHub and tells you when there's a new version, and updates itself in one tap.
 
