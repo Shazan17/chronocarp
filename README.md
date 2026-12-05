@@ -28,6 +28,8 @@ Up to 10 rods, each with its own timer. Start, pause, recast and reset with one 
 
 Hit **BITE** and the bite is saved with the time, the rod and the bait. Noticed it late? Spin the wheel and log it “7 min ago”.
 
+<br>
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/rods.png" width="45%" alt="Rod timers">
   &nbsp;&nbsp;
@@ -42,6 +44,8 @@ Each rod shows the alarm you actually use (Delkim, Fox, Nash, Sonik or ATT) with
 
 A live notification shows every rod's timer, with a **BITE** button per rod, so you can log a run without unlocking the phone.
 
+<br>
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/alarms.png" width="45%" alt="Choose your bite alarm">
   &nbsp;&nbsp;
@@ -54,6 +58,8 @@ A live notification shows every rod's timer, with a **BITE** button per rod, so 
 
 Pick from a library of boilies, pop-ups, wafters, hookbaits and more, or build your own **combo of up to 3 baits** (a snowman, a boilie tipped with a pop-up…) and save it for next time. Chronocarp estimates how long each bait keeps attracting fish **from the water temperature**, and every rod shows how much effectiveness it has left.
 
+<br>
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/bait-combo.png" width="45%" alt="Building a combo of three baits">
   &nbsp;&nbsp;
@@ -65,6 +71,8 @@ Pick from a library of boilies, pop-ups, wafters, hookbaits and more, or build y
 ## 📊 Stats that answer questions
 
 Bites per hour, busiest times of day, best baits, a bite map and the full history of every session. Add your catches with photo, weight and the spot on the map.
+
+<br>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/stats.png" width="45%" alt="Statistics">
@@ -79,6 +87,8 @@ Bites per hour, busiest times of day, best baits, a bite map and the full histor
 **Run simulator.** Press and hold to fake a screaming run on a Delkim, Fox, Nash, Sonik or ATT, with the right sound, flashing LEDs and vibration. Or schedule it: black screen, phone hidden next to your mate… and the alarm goes off on its own.
 
 **Blank diploma.** Fished for hours and got nothing? Chronocarp signs, stamps and applauds your official Blank Diploma, with your category and an official excuse, ready to share with the group chat.
+
+<br>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/simulator.gif" width="45%" alt="Run simulator">
