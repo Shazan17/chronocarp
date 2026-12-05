@@ -43,7 +43,7 @@ Hit **BITE** and the bite is saved with the time, the rod and the bait. Noticed 
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/timers.png" width="640" alt="Rod timers / Delayed bite logging">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/timers.gif" width="640" alt="Rod timers / Delayed bite logging">
 </p>
 
 <br>
@@ -91,7 +91,7 @@ Every catch is saved with its rod, time and bait, and appears in your history an
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/catch.png" width="640" alt="Species, carp type and weight / Catch photo and bait position on the map">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/catch.gif" width="640" alt="Species, carp type and weight / Catch photo and bait position on the map">
 </p>
 
 <br>
