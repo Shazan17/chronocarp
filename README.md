@@ -75,7 +75,7 @@
 
 ## 🎣 Single bait or combo
 
-Pick from a library of boilies, pop-ups, wafters, hookbaits and more, or build your own **combo of up to 3 baits** (snowman, multi-bait stringers…) and save it for next time. Chronocarp estimates how long each bait keeps attracting fish **from the water temperature**, and shows on every rod how much effectiveness it has left.
+Pick from a library of boilies, pop-ups, wafters, hookbaits and more, or build your own **combo of up to 3 baits** (a snowman, a boilie tipped with a pop-up…) and save it for next time. Chronocarp estimates how long each bait keeps attracting fish **from the water temperature**, and shows on every rod how much effectiveness it has left.
 
 <p align="center">
   <img src="docs/screens/bait-single.png" width="31%" alt="Single bait picker">
