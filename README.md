@@ -112,12 +112,12 @@ Bites per hour, busiest times of day, best baits, a bite map and the full histor
 
 **Share your session.** One tap turns the session into a clean summary card: hours fished, every bite with its time, rod, catch and weight, and the baits and flavours that produced. Send it to the group chat or post it anywhere.
 
-**Back up your data.** Save a copy of all your sessions, bites, catches and photos to Google Drive, Dropbox, OneDrive, your phone or anywhere you like. Restore it on a new phone or after reinstalling and everything is back.
+**Back up your data.** Save a copy of all your sessions, bites, catches and photos straight to your phone, send it by WhatsApp, Telegram or email, or put it in Google Drive, Dropbox or OneDrive. Restore it on a new phone or after reinstalling and everything is back.
 
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/share-backup.png" width="640" alt="Session summary / Backup">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/pairs/share-save-backup.png" width="640" alt="Session summary / Backup">
 </p>
 
 <br>
