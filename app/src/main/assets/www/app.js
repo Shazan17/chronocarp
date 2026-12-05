@@ -4561,7 +4561,7 @@
     if (parts.length > 1) {
       const map = {};
       for (let i = 1; i < parts.length; i += 2) map[parts[i]] = parts[i + 1].trim();
-      return map[lang] || map.es || map.en || parts[2].trim();
+      return map[lang] || map.en || map.es || parts[2].trim();   // sin su idioma: en inglés
     }
     return txt.trim();
   }
