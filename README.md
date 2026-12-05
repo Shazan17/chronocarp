@@ -16,7 +16,11 @@
   <a href="https://github.com/Shazan17/chronocarp/releases"><img alt="Download the APK" src="https://img.shields.io/badge/Download%20the%20APK-22c55e?style=for-the-badge&logo=android&logoColor=white"></a>
 </p>
 
+<br>
+
 ---
+
+<br>
 
 ## ⏱️ A timer for every rod
 
@@ -25,9 +29,12 @@ Up to 10 rods, each with its own timer. Start, pause, recast and reset with one 
 Hit **BITE** and the bite is saved with the time, the rod and the bait. Noticed it late? Spin the wheel and log it “7 min ago”.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/rods.png" width="48%" alt="Rod timers">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/bite-time.png" width="48%" alt="Delayed bite logging">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/rods.png" width="45%" alt="Rod timers">
+  &nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/bite-time.png" width="45%" alt="Delayed bite logging">
 </p>
+
+<br>
 
 ## 🚨 Your real bite alarms
 
@@ -36,27 +43,36 @@ Each rod shows the alarm you actually use (Delkim, Fox, Nash, Sonik or ATT) with
 A live notification shows every rod's timer, with a **BITE** button per rod, so you can log a run without unlocking the phone.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/alarms.png" width="48%" alt="Choose your bite alarm">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/welcome.png" width="48%" alt="Fishing logbook or simple mode">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/alarms.png" width="45%" alt="Choose your bite alarm">
+  &nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/welcome.png" width="45%" alt="Fishing logbook or simple mode">
 </p>
+
+<br>
 
 ## 🎣 Single bait or combo
 
 Pick from a library of boilies, pop-ups, wafters, hookbaits and more, or build your own **combo of up to 3 baits** (a snowman, a boilie tipped with a pop-up…) and save it for next time. Chronocarp estimates how long each bait keeps attracting fish **from the water temperature**, and every rod shows how much effectiveness it has left.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/bait-combo.png" width="48%" alt="Building a combo of three baits">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/bait-on-rod.png" width="48%" alt="Bait effectiveness shown on each rod">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/bait-combo.png" width="45%" alt="Building a combo of three baits">
+  &nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/bait-on-rod.png" width="45%" alt="Bait effectiveness shown on each rod">
 </p>
+
+<br>
 
 ## 📊 Stats that answer questions
 
 Bites per hour, busiest times of day, best baits, a bite map and the full history of every session. Add your catches with photo, weight and the spot on the map.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/stats.png" width="48%" alt="Statistics">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/history.png" width="48%" alt="Session history">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/stats.png" width="45%" alt="Statistics">
+  &nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/screens/history.png" width="45%" alt="Session history">
 </p>
+
+<br>
 
 ## 😂 Just for fun
 
@@ -65,13 +81,18 @@ Bites per hour, busiest times of day, best baits, a bite map and the full histor
 **Blank diploma.** Fished for hours and got nothing? Chronocarp signs, stamps and applauds your official Blank Diploma, with your category and an official excuse, ready to share with the group chat.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/simulator.gif" width="48%" alt="Run simulator">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/diploma.gif" width="48%" alt="Blank diploma">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/simulator.gif" width="45%" alt="Run simulator">
+  &nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/diploma.gif" width="45%" alt="Blank diploma">
 </p>
+
+<br>
 
 ## 🔒 Private and offline
 
 No account and no ads. Your data stays on your phone, and you can back it up to Google Drive or to a file.
+
+<br>
 
 ## ⬇️ Download & install
 
@@ -81,11 +102,15 @@ No account and no ads. Your data stays on your phone, and you can back it up to 
 
 Requires Android 8.0 or newer.
 
+<br>
+
 ## 🌍 Languages
 
 English · Español · Français · Deutsch · Italiano · Português · Nederlands · Polski · Čeština · Magyar · Română
 
 Spotted a translation that sounds odd? [Open an issue](https://github.com/Shazan17/chronocarp/issues) and let us know. Native speakers are very welcome.
+
+<br>
 
 ## 💬 Feedback
 
