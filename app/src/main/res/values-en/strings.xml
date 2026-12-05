@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ch_session">Session in progress</string>
+    <string name="ch_session_desc">Persistent notice while a fishing session is running, with a bite button</string>
+    <string name="ch_bait">Spent baits</string>
+    <string name="ch_bait_desc">Alert when the bait on a rod has lost its effectiveness</string>
+    <string name="bait_out">Bait spent</string>
+    <string name="photo_chooser">Catch photo</string>
+    <string name="share_chooser">Share summary</string>
+</resources>

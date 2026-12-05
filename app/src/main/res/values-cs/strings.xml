@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ch_session">Probíhající výprava</string>
+    <string name="ch_session_desc">Trvalé oznámení během rybářské výpravy, s tlačítkem záběru</string>
+    <string name="ch_bait">Vyčerpané nástrahy</string>
+    <string name="ch_bait_desc">Upozornění, když nástraha na prutu ztratí účinnost</string>
+    <string name="bait_out">Nástraha vyčerpána</string>
+    <string name="photo_chooser">Fotka úlovku</string>
+    <string name="share_chooser">Sdílet souhrn</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ch_session">Folyamatban lévő horgászat</string>
+    <string name="ch_session_desc">Állandó értesítés horgászat közben, kapás gombbal</string>
+    <string name="ch_bait">Kifulladt csalik</string>
+    <string name="ch_bait_desc">Értesítés, ha egy bot csalija elvesztette a hatását</string>
+    <string name="bait_out">Kifulladt a csali</string>
+    <string name="photo_chooser">Fogás fotója</string>
+    <string name="share_chooser">Összefoglaló megosztása</string>
+</resources>

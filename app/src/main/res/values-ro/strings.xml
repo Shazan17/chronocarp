@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ch_session">Partidă în desfășurare</string>
+    <string name="ch_session_desc">Notificare permanentă în timpul unei partide de pescuit, cu buton de trăsătură</string>
+    <string name="ch_bait">Momeli epuizate</string>
+    <string name="ch_bait_desc">Alertă când momeala de pe o lansetă și-a pierdut eficiența</string>
+    <string name="bait_out">Momeală epuizată</string>
+    <string name="photo_chooser">Fotografia capturii</string>
+    <string name="share_chooser">Distribuie rezumatul</string>
+</resources>

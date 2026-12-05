@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ch_session">Sessão em curso</string>
+    <string name="ch_session_desc">Aviso fixo durante uma sessão de pesca, com botão de toque</string>
+    <string name="ch_bait">Iscos esgotados</string>
+    <string name="ch_bait_desc">Aviso quando o isco de uma cana perde eficácia</string>
+    <string name="bait_out">Isco esgotado</string>
+    <string name="photo_chooser">Foto da captura</string>
+    <string name="share_chooser">Partilhar resumo</string>
+</resources>

@@ -1,0 +1,19 @@
+# Compilación
+build/
+app/build/
+.gradle/
+local.properties
+*.apk
+*.aab
+
+# Clave de firma: nunca se sube
+keystore/
+keystore.properties
+*.keystore
+*.jks
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.idea/
+*.iml

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ch_session">Zasiadka w toku</string>
+    <string name="ch_session_desc">Stałe powiadomienie podczas zasiadki, z przyciskiem brania</string>
+    <string name="ch_bait">Wyczerpane przynęty</string>
+    <string name="ch_bait_desc">Powiadomienie, gdy przynęta na wędce straciła skuteczność</string>
+    <string name="bait_out">Przynęta wyczerpana</string>
+    <string name="photo_chooser">Zdjęcie ryby</string>
+    <string name="share_chooser">Udostępnij podsumowanie</string>
+</resources>

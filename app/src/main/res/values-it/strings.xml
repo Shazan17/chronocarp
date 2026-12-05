@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ch_session">Sessione in corso</string>
+    <string name="ch_session_desc">Avviso fisso mentre è in corso una sessione di pesca, con pulsante abboccata</string>
+    <string name="ch_bait">Inneschi esauriti</string>
+    <string name="ch_bait_desc">Avviso quando l’innesco di una canna ha perso efficacia</string>
+    <string name="bait_out">Innesco esaurito</string>
+    <string name="photo_chooser">Foto della cattura</string>
+    <string name="share_chooser">Condividi riepilogo</string>
+</resources>

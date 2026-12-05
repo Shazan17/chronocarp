@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ch_session">Sessie bezig</string>
+    <string name="ch_session_desc">Vaste melding tijdens een vissessie, met aanbeetknop</string>
+    <string name="ch_bait">Uitgewerkte aas</string>
+    <string name="ch_bait_desc">Melding wanneer het aas van een hengel uitgewerkt is</string>
+    <string name="bait_out">Aas uitgewerkt</string>
+    <string name="photo_chooser">Vangstfoto</string>
+    <string name="share_chooser">Samenvatting delen</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ch_session">Sesión en curso</string>
+    <string name="ch_session_desc">Aviso fijo mientras hay una sesión de pesca en marcha, con botón de picada</string>
+    <string name="ch_bait">Cebos agotados</string>
+    <string name="ch_bait_desc">Aviso cuando el cebo de una caña pierde su efectividad</string>
+    <string name="bait_out">Cebo agotado</string>
+    <string name="photo_chooser">Foto de la captura</string>
+    <string name="share_chooser">Compartir resumen</string>
+</resources>

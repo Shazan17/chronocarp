@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.chronocarp.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.chronocarp.app'
+        minSdk 26
+        targetSdk 35
+        versionCode 135
+        versionName '1.0.0'
+    }
+    // Clave de firma: sus datos van en keystore.properties (no se sube a GitHub).
+    // Sin ese archivo el proyecto compila igual, pero el APK sale sin la firma oficial.
+    def ksFile = rootProject.file('keystore.properties')
+    def ks = new Properties()
+    if (ksFile.exists()) ksFile.withInputStream { ks.load(it) }
+    signingConfigs {
+        chronocarp {
+            if (ksFile.exists()) {
+                storeFile rootProject.file(ks['storeFile'])
+                storePassword ks['storePassword']
+                keyAlias ks['keyAlias']
+                keyPassword ks['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        debug { if (ksFile.exists()) signingConfig signingConfigs.chronocarp }
+        release { minifyEnabled false; if (ksFile.exists()) signingConfig signingConfigs.chronocarp }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ch_session">Laufende Session</string>
+    <string name="ch_session_desc">Dauerhafte Anzeige während einer Angelsession, mit Biss-Taste</string>
+    <string name="ch_bait">Verbrauchte Köder</string>
+    <string name="ch_bait_desc">Hinweis, wenn der Köder einer Rute seine Wirkung verloren hat</string>
+    <string name="bait_out">Köder verbraucht</string>
+    <string name="photo_chooser">Fangfoto</string>
+    <string name="share_chooser">Zusammenfassung teilen</string>
+</resources>

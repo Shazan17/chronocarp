@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ch_session">Session en cours</string>
+    <string name="ch_session_desc">Notification permanente pendant une session de pêche, avec bouton de touche</string>
+    <string name="ch_bait">Esches épuisées</string>
+    <string name="ch_bait_desc">Alerte quand l’esche d’une canne a perdu son efficacité</string>
+    <string name="bait_out">Esche épuisée</string>
+    <string name="photo_chooser">Photo de la prise</string>
+    <string name="share_chooser">Partager le résumé</string>
+</resources>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:paddingTop="2dp" android:paddingBottom="2dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <ImageView android:id="@+id/live_dot" android:layout_width="7dp" android:layout_height="7dp" android:layout_marginEnd="6dp"
+                    android:src="@drawable/notif_dot" android:importantForAccessibility="no" />
+                <TextView android:id="@+id/status" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textAppearance="@android:style/TextAppearance.Material.Notification.Info" android:textSize="10.5sp"
+                    android:letterSpacing="0.06" android:textAllCaps="true" android:textStyle="bold" android:singleLine="true" android:ellipsize="end" />
+            </LinearLayout>
+            <Chronometer android:id="@+id/session_chrono" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textAppearance="@android:style/TextAppearance.Material.Notification.Title" android:textSize="25sp" android:textStyle="bold"
+                android:fontFamily="monospace" android:letterSpacing="-0.02" android:singleLine="true" android:includeFontPadding="false" android:layout_marginTop="2dp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="end" android:layout_marginStart="12dp">
+            <TextView android:id="@+id/bites_value" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textAppearance="@android:style/TextAppearance.Material.Notification.Title" android:textSize="20sp" android:textStyle="bold"
+                android:fontFamily="monospace" android:includeFontPadding="false" android:singleLine="true" />
+            <TextView android:id="@+id/bites_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textAppearance="@android:style/TextAppearance.Material.Notification.Info" android:textSize="9.5sp"
+                android:letterSpacing="0.06" android:textAllCaps="true" android:singleLine="true" android:layout_marginTop="3dp" />
+        </LinearLayout>
+        <ImageView android:layout_width="1dp" android:layout_height="30dp" android:layout_marginStart="14dp" android:layout_marginEnd="14dp"
+            android:background="#33888888" android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="end">
+            <TextView android:id="@+id/water_value" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textAppearance="@android:style/TextAppearance.Material.Notification.Title" android:textSize="20sp" android:textStyle="bold"
+                android:fontFamily="monospace" android:includeFontPadding="false" android:singleLine="true" />
+            <TextView android:id="@+id/water_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textAppearance="@android:style/TextAppearance.Material.Notification.Info" android:textSize="9.5sp"
+                android:letterSpacing="0.06" android:textAllCaps="true" android:singleLine="true" android:layout_marginTop="3dp" />
+        </LinearLayout>
+    </LinearLayout>
+    <ImageView android:id="@+id/div1" android:layout_width="match_parent" android:layout_height="1dp"
+        android:layout_marginTop="10dp" android:layout_marginBottom="4dp" android:background="#26888888" android:importantForAccessibility="no" />
+    <LinearLayout android:id="@+id/rods" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+    <TextView android:id="@+id/rods_more" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textAppearance="@android:style/TextAppearance.Material.Notification.Info" android:textSize="11sp" android:layout_marginTop="2dp" />
+    <ImageView android:id="@+id/div2" android:layout_width="match_parent" android:layout_height="1dp"
+        android:layout_marginTop="4dp" android:layout_marginBottom="6dp" android:background="#26888888" android:importantForAccessibility="no" />
+    <TextView android:id="@+id/cond1" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textAppearance="@android:style/TextAppearance.Material.Notification" android:textSize="11.5sp"
+        android:singleLine="true" android:ellipsize="end" />
+    <TextView android:id="@+id/cond2" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textAppearance="@android:style/TextAppearance.Material.Notification.Info" android:textSize="11.5sp"
+        android:singleLine="true" android:ellipsize="end" android:layout_marginTop="2dp" />
+</LinearLayout>
