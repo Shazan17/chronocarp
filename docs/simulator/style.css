@@ -1809,7 +1809,10 @@ img[src$="brands/delkim.png"] { transform: translateY(-6.5%); }
 /* Versión web del simulador (página independiente) */
 body.sim-only { background: #050505; }
 body.sim-only .sim { max-width: 480px; margin: 0 auto; overflow-y: auto; }
-body.sim-only .sim-x { display: none; }
+body.sim-only .sim-web-top { display: flex; gap: 8px; flex: none; }
+body.sim-only .sim-web-top a.sim-x { text-decoration: none; }
+.sim-theme .sun { display: none; } html.light .sim-theme .sun { display: block; } html.light .sim-theme .moon { display: none; }
+.sim-theme svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .sim-web { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; flex: none; }
 .sim-web-vol { margin: 0; text-align: center; font-size: .8rem; color: #8a8a8a; }
 .sim-web-get { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #22c55e; color: #04130a; text-decoration: none; }

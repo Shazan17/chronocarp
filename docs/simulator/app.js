@@ -465,7 +465,9 @@
     el.innerHTML = `
       <div class="sim-head">
         <div><h2>${T('Simulador de carrera')}</h2><p>${T('Mantén pulsada una alarma: cuanto más tiempo, más rápida es la carrera.')}</p></div>
-        <button class="sim-x" data-sim="close" aria-label="${T('Cerrar')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        ${SIM_ONLY ? `<div class="sim-web-top">
+          <button class="sim-x sim-theme" data-webtheme aria-label="Light / dark"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+          <a class="sim-x" href="/" aria-label="chronocarp.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a></div>` : `<button class="sim-x" data-sim="close" aria-label="${T('Cerrar')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`}
       </div>
       <div class="sim-brands">${SIM_ALARMS.map(id => {
         const br = ALARM_BRANDS.find(x => x.id === ALARMS[id].brand);
@@ -499,6 +501,13 @@
       const card = el.querySelector('.sim-web-card');
       let closed = false; try { closed = sessionStorage.getItem('cc-web-cta') === '0'; } catch (e) { /* nada */ }
       if (closed && card) card.remove(); else el.classList.add('has-cta');
+      const th = el.querySelector('[data-webtheme]');
+      if (th) th.addEventListener('click', e => {
+        e.stopPropagation();
+        const light = !document.documentElement.classList.contains('light');
+        document.documentElement.classList.toggle('light', light);
+        try { localStorage.setItem('cc-theme', light ? 'light' : 'dark'); } catch (err) { /* nada */ }
+      });
       const x = el.querySelector('[data-webx]');
       if (x) x.addEventListener('click', e => { e.stopPropagation(); card.remove(); el.classList.remove('has-cta'); try { sessionStorage.setItem('cc-web-cta', '0'); } catch (err) { /* nada */ } });
     }

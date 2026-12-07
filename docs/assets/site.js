@@ -1,11 +1,15 @@
 /* Chronocarp web: idioma (inglés / español) y datos de la última versión */
 (function () {
   'use strict';
-  var KEY = 'cc-site-lang';
+  var KEY = 'cc-site-lang', TKEY = 'cc-theme';
+  function theme() { var t = null; try { t = localStorage.getItem(TKEY); } catch (e) { /* nada */ }
+    return t === 'light' || t === 'dark' ? t : (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
+  function applyTheme() { document.documentElement.classList.toggle('light', theme() === 'light'); }
+  applyTheme();
+  if (window.matchMedia) matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyTheme);
   function pick() {
     try { var s = localStorage.getItem(KEY); if (s === 'en' || s === 'es') return s; } catch (e) { /* nada */ }
-    var l = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
-    return String(l).toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+    return 'en';                                   // inglés por defecto; el botón ES/EN guarda la elección
   }
   var lang = pick();
   function apply() {
@@ -30,6 +34,11 @@
       lang = lang === 'es' ? 'en' : 'es';
       try { localStorage.setItem(KEY, lang); } catch (e) { /* nada */ }
       apply();
+    });
+    var tb = document.getElementById('themeBtn');
+    if (tb) tb.addEventListener('click', function () {
+      try { localStorage.setItem(TKEY, theme() === 'light' ? 'dark' : 'light'); } catch (e) { /* nada */ }
+      applyTheme();
     });
     var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
     loadRelease();
