@@ -121,10 +121,10 @@ img[src^="/pairs/"].old {
   --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1108 1168' preserveAspectRatio='none'%3E%3Crect width='540' height='1168' rx='34'/%3E%3Crect x='568' width='540' height='1168' rx='34'/%3E%3C/svg%3E");
   -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat;
 }
-.brand .wordmark { height: 24px; width: auto; display: block; color: var(--text); }
+.brand .wordmark { height: 17px; width: auto; display: block; color: var(--text); }
 @media (max-width: 520px) {
   .brand { gap: 8px; min-width: 0; }
-  .brand .wordmark { height: 21px; }
+  .brand .wordmark { height: 12px; }
   .brand img { width: 30px; height: 30px; }
   .nav-links { gap: 8px; }
   .nav-links a.btn-green { padding: 9px 14px; font-size: .9rem; }
@@ -176,6 +176,8 @@ html.light .duo .ph { box-shadow: 0 0 0 2px #2b2b2b, 0 0 0 3px #0a0a0a, 0 24px 5
 .duo.v-flat .ph-a { left: 2%; top: 5%; transform: none; }
 .duo.v-flat .ph-b { right: 2%; top: 5%; transform: none; }
 /* Un leve movimiento al pasar el ratón */
-@media (hover: hover) { .duo:hover .ph-b { transform: translateY(-8px) rotate(var(--hr, 0deg)); } .duo.v-tilt:hover .ph-b { --hr: 5deg; } .feature.rev .duo.v-tilt:hover .ph-b { --hr: -5deg; } .duo.v-fan:hover .ph-b { --hr: 9deg; } .duo.v-persp:hover .ph-b, .duo.v-depth:hover .ph-b { transform: translateY(-8px); } }
+@media (hover: hover) { .duo:hover .ph-b { transform: translateY(-8px) rotate(var(--hr, 0deg)); } .duo.v-tilt:hover .ph-b { --hr: 5deg; } .feature.rev .duo.v-tilt:hover .ph-b { --hr: -5deg; } .duo.v-fan:hover .ph-b { --hr: 8deg; } .duo.v-persp:hover .ph-b, .duo.v-depth:hover .ph-b { transform: translateY(-8px); } }
+/* En móviles (sin ratón) la animación se activa al pasar por la pantalla con el scroll */
+@media (hover: none) { .duo.on .ph-b { transform: translateY(-10px) rotate(var(--hr, 0deg)); } .duo.v-tilt.on .ph-b { --hr: 5deg; } .feature.rev .duo.v-tilt.on .ph-b { --hr: -5deg; } .duo.v-fan.on .ph-b { --hr: 6deg; } .duo.v-persp.on .ph-b { transform: translateY(-10px) rotateY(-32deg) rotateZ(2deg); } .duo.v-persp.v-mirror.on .ph-b { transform: translateY(-10px) rotateY(-20deg) rotateX(8deg); } .duo.v-depth.on .ph-b { transform: translateY(-10px); } .duo .ph-a, .duo .ph-b { transition-duration: .7s; } }
 @media (max-width: 600px) { .duo.v-fan .ph-a { left: 20%; transform: rotate(-10deg); } .duo.v-fan .ph-b { left: 40%; transform: rotate(6deg); } }
 body { overflow-x: clip; }

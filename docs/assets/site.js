@@ -72,3 +72,12 @@
   }
   document.addEventListener('cc-lang', paint);
 })();
+
+/* Capturas: en móviles, levantar el móvil de delante cuando la pareja cruza el centro de la pantalla */
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(hover: hover)').matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.target.classList.toggle('on', e.isIntersecting); });
+  }, { rootMargin: '-35% 0px -35% 0px' });
+  document.querySelectorAll('.duo').forEach(function (d) { io.observe(d); });
+})();
