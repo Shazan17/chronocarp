@@ -480,7 +480,7 @@
       <div class="sim-web">
         <p class="sim-web-vol">${T('Sube el volumen y quita el modo silencio.')}</p>
         <div class="sim-web-card">
-          <a class="sim-web-get" href="https://github.com/Shazan17/chronocarp/releases" target="_blank" rel="noopener"><img src="icons/logo.png" alt=""><span><b>${T('Descarga Chronocarp para Android')}</b><small>${T('La app gratis para cronometrar tus cañas, apuntar picadas y descubrir qué cebos funcionan.')}</small></span></a>
+          <a class="sim-web-get" href="/download/"><img src="icons/logo.png" alt=""><span><b>${T('Descarga Chronocarp para Android')}</b><small>${T('La app gratis para cronometrar tus cañas, apuntar picadas y descubrir qué cebos funcionan.')}</small></span></a>
           <button class="sim-web-x" data-webx aria-label="${T('Cerrar')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
       </div>` : ''}`;

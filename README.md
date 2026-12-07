@@ -13,7 +13,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Shazan17/chronocarp/releases"><img alt="Download the APK" src="https://img.shields.io/badge/Download%20the%20APK-22c55e?style=for-the-badge&logo=android&logoColor=white"></a>
+  <a href="https://chronocarp.app"><b>chronocarp.app</b></a>
+</p>
+
+<p align="center">
+  <a href="https://chronocarp.app/download/"><img alt="Download the APK" src="https://img.shields.io/badge/Download%20the%20APK-22c55e?style=for-the-badge&logo=android&logoColor=white"></a>
 </p>
 
 <br>
