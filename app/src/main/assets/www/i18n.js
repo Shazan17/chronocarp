@@ -27,7 +27,7 @@
       const base = String(l || '').toLowerCase().split(/[-_]/)[0];
       if (SUPPORTED.includes(base)) return base;
     }
-    return 'es';
+    return window.CC_LANG_FALLBACK || 'es';         // la web del simulador usa inglés si el idioma no está
   }
 
   const lang = detect();

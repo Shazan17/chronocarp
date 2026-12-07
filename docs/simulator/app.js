@@ -79,7 +79,7 @@
       // LED cuadrados de los cuernos (Sonik Gizmo y Gizmo 2: 5 por cuerno)
       + (a.segs || []).map(([x, y, w, h]) => `<span class="led-seg" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></span>`).join('')
       + (a.bars || []).map(([x, y, w, h]) => `<span class="led-bar" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></span><span class="led-bar-glow" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></span>`).join('');
-    return `<span class="alarm-img" style="width:${w.toFixed(1)}px;height:${hh.toFixed(1)}px"><img src="img/alarms/${hd ? 'hd/' : ''}${id in ALARMS ? id : DEFAULT_ALARM}.png" alt="">${leds}</span>`;
+    return `<span class="alarm-img" style="width:${w.toFixed(1)}px;height:${hh.toFixed(1)}px"><img src="img/alarms/${hd ? 'hd/' : ''}${id in ALARMS ? id : DEFAULT_ALARM}${hd ? '.webp' : '.png'}" alt="">${leds}</span>`;
   }
 
   const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
