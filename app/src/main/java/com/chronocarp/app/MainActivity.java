@@ -682,6 +682,32 @@ public class MainActivity extends Activity {
             }).start();
         }
 
+        /** Abre la web, la política de privacidad o el correo de soporte fuera de la app. */
+        @JavascriptInterface
+        public void openUrl(final String url) {
+            if (url == null || !(url.startsWith("https://chronocarp.app") || url.startsWith("mailto:support@chronocarp.app"))) return;
+            runOnUiThread(() -> {
+                try {
+                    Intent i = new Intent(url.startsWith("mailto:") ? Intent.ACTION_SENDTO : Intent.ACTION_VIEW, Uri.parse(url));
+                    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(i);
+                } catch (Exception e) {
+                    callJs("onLinkError", "error");
+                }
+            });
+        }
+
+        /** Comparte un texto (recomendar la app) con el menú de Android. */
+        @JavascriptInterface
+        public void shareText(final String text) {
+            runOnUiThread(() -> {
+                Intent send = new Intent(Intent.ACTION_SEND);
+                send.setType("text/plain");
+                send.putExtra(Intent.EXTRA_TEXT, text);
+                startActivity(Intent.createChooser(send, null));
+            });
+        }
+
         /** ¿Está el sistema en modo oscuro? */
         @JavascriptInterface
         public boolean isSystemDark() { return isNight(); }

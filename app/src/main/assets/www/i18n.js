@@ -18,6 +18,7 @@
   const LOCALES = { es: 'es-ES', en: 'en-GB', fr: 'fr-FR', de: 'de-DE', it: 'it-IT', pt: 'pt-PT', nl: 'nl-NL', pl: 'pl-PL', cs: 'cs-CZ', hu: 'hu-HU', ro: 'ro-RO' };
 
   function detect() {
+    if (window.CC_LANG_FORCE && SUPPORTED.includes(window.CC_LANG_FORCE)) return window.CC_LANG_FORCE;  // web: mismo idioma que chronocarp.app
     try {
       const forced = localStorage.getItem('chronocarp.lang');          // solo para pruebas
       if (forced && SUPPORTED.includes(forced)) return forced;

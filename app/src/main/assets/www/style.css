@@ -1865,3 +1865,14 @@ body.sim-only .sim-web-x svg { width: 16px; height: 16px; fill: none; stroke: cu
   body.sim-only .sim-web-get small { font-size: .82rem; margin-top: 4px; }
 }
 body.sim-only .sim:has(.sim-sheet, .sim-black) .sim-web-card { display: none; }
+
+/* Información: web, soporte, privacidad, recomendar */
+.info-list { display: flex; flex-direction: column; border-radius: 16px; background: var(--card); border: 1px solid var(--line-2); overflow: hidden; margin-bottom: 10px; }
+.info-row { display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px 14px; background: none; border: 0; color: var(--text); text-align: left; font: inherit; }
+.info-row + .info-row { border-top: 1px solid var(--line-2); }
+.info-row:active { background: var(--line-2); }
+.info-row > svg:first-child { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin: 0 12px 0 12px; }
+.info-row span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.info-row b { font-size: .95rem; }
+.info-row small { font-size: .78rem; color: var(--muted); }
+.info-row .chev { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--muted); stroke-width: 2; }

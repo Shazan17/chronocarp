@@ -4146,6 +4146,26 @@
   }
   $('#aboutBtn').addEventListener('click', aboutDialog);
 
+  /* ---------- Web, soporte, privacidad y recomendar ---------- */
+  window.onLinkError = () => toast('No se pudo abrir el enlace. Escríbenos a support@chronocarp.app');
+  function openLink(url) {
+    if (nativeBridge && nativeBridge.openUrl) { nativeBridge.openUrl(url); return; }
+    if (url.startsWith('mailto:')) location.href = url; else window.open(url, '_blank', 'noopener');
+  }
+  document.querySelectorAll('[data-link]').forEach(b => b.addEventListener('click', async () => {
+    const k = b.dataset.link;
+    if (k === 'mail') {
+      let v = '';
+      try { v = nativeBridge && nativeBridge.getAppVersion ? nativeBridge.getAppVersion() : ''; } catch (e) { /* nada */ }
+      openLink('mailto:support@chronocarp.app?subject=' + encodeURIComponent('Chronocarp' + (v ? ' ' + v : '')));
+    } else if (k === 'share') {
+      const txt = T('Mira Chronocarp, una app gratis para cronometrar las cañas, apuntar picadas y ver qué cebos funcionan:') + ' https://chronocarp.app';
+      if (nativeBridge && nativeBridge.shareText) { nativeBridge.shareText(txt); return; }
+      try { if (navigator.share) { await navigator.share({ text: txt }); return; } } catch (e) { return; }
+      openLink('https://chronocarp.app/');
+    } else openLink(k);
+  }));
+
   /* ---------- Mapas sin conexión ---------- */
   if (window.SpotMap) {
     // Nombre propuesto para una zona: el sitio de la previsión si está cerca
