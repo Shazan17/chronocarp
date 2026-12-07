@@ -123,3 +123,10 @@ img[src^="/pairs/"] {
 }
 @font-face { font-family: "Orbitron"; src: url("/assets/orbitron-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 .brand { font-family: "Orbitron", system-ui, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 1.02rem; }
+@media (max-width: 520px) {
+  .brand { font-size: .84rem; letter-spacing: .04em; gap: 8px; min-width: 0; }
+  .brand img { width: 30px; height: 30px; }
+  .nav-links { gap: 8px; }
+  .nav-links a.btn-green { padding: 9px 14px; font-size: .9rem; }
+}
+@media (max-width: 380px) { .nav-links a.btn-green { display: none; } }
