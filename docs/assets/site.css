@@ -147,10 +147,35 @@ img[src^="/pairs/"].old {
 .duo .scr { width: 100%; height: 100%; overflow: hidden; border-radius: 7.5% / 3.5%; background: #000; position: relative; }
 .duo .scr img { position: absolute; top: 0; height: 100%; width: 205.19%; max-width: none; left: 0; }
 .duo .ph-b .scr img { left: -105.19%; }
-.duo .ph-a { left: 7%; top: 7%; transform: rotate(-7deg); z-index: 1; }
-.duo .ph-b { right: 7%; top: 1%; transform: rotate(5deg); z-index: 2; }
-.feature.rev .duo .ph-a { left: auto; right: 7%; transform: rotate(7deg); }
-.feature.rev .duo .ph-b { right: auto; left: 7%; transform: rotate(-5deg); }
+.duo .ph-a { left: 7%; top: 7%; transform: rotate(-7deg); z-index: 1; transition: transform .5s ease; }
+.duo .ph-b { right: 7%; top: 1%; transform: rotate(5deg); z-index: 2; transition: transform .5s ease; }
+.feature.rev .duo.v-tilt .ph-a { left: auto; right: 7%; transform: rotate(7deg); }
+.feature.rev .duo.v-tilt .ph-b { right: auto; left: 7%; transform: rotate(-5deg); }
 .duo::before { content: ""; position: absolute; inset: 12% 8%; background: radial-gradient(closest-side, rgba(34,197,94,.2), rgba(34,197,94,0)); z-index: 0; pointer-events: none; }
 html.light .duo .ph { box-shadow: 0 0 0 2px #2b2b2b, 0 0 0 3px #0a0a0a, 0 24px 50px rgba(0,0,0,.25); }
 .sim-cta .duo { width: min(100%, 440px); }
+
+/* Variantes para que cada sección se vea distinta */
+/* Escalonados: rectos, uno más bajo que el otro */
+.duo.v-stagger .ph-a { left: 4%; top: 0; transform: none; }
+.duo.v-stagger .ph-b { right: 4%; top: 10%; transform: none; }
+/* Abanico: girados desde abajo como cartas */
+.duo.v-fan .ph-a, .duo.v-fan .ph-b { top: 5%; right: auto; transform-origin: 50% 130%; }
+.duo.v-fan .ph-a { left: 14%; transform: rotate(-16deg); }
+.duo.v-fan .ph-b { left: 40%; transform: rotate(8deg); }
+/* Perspectiva 3D: como un libro abierto */
+.duo.v-persp { perspective: 1400px; }
+.duo.v-persp .ph-a { left: 3%; top: 4%; transform: rotateY(32deg) rotateZ(-2deg); }
+.duo.v-persp .ph-b { right: 3%; top: 4%; transform: rotateY(-32deg) rotateZ(2deg); z-index: 1; }
+.duo.v-persp.v-mirror .ph-a { transform: rotateY(-20deg) rotateX(8deg); left: 6%; }
+.duo.v-persp.v-mirror .ph-b { transform: rotateY(-20deg) rotateX(8deg); right: 6%; top: 8%; z-index: 2; }
+/* Profundidad: uno delante recto y el otro detrás, más pequeño */
+.duo.v-depth .ph-a { left: 6%; top: 0; transform: scale(.86); opacity: .85; filter: saturate(.8); }
+.duo.v-depth .ph-b { right: 12%; top: 9%; transform: none; }
+/* Planos: rectos y separados */
+.duo.v-flat .ph-a { left: 2%; top: 5%; transform: none; }
+.duo.v-flat .ph-b { right: 2%; top: 5%; transform: none; }
+/* Un leve movimiento al pasar el ratón */
+@media (hover: hover) { .duo:hover .ph-b { transform: translateY(-8px) rotate(var(--hr, 0deg)); } .duo.v-tilt:hover .ph-b { --hr: 5deg; } .feature.rev .duo.v-tilt:hover .ph-b { --hr: -5deg; } .duo.v-fan:hover .ph-b { --hr: 9deg; } .duo.v-persp:hover .ph-b, .duo.v-depth:hover .ph-b { transform: translateY(-8px); } }
+@media (max-width: 600px) { .duo.v-fan .ph-a { left: 20%; transform: rotate(-10deg); } .duo.v-fan .ph-b { left: 40%; transform: rotate(6deg); } }
+body { overflow-x: clip; }
