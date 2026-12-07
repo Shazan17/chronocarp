@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/banner.png" alt="Chronocarp – the rod timer for carp anglers" width="100%">
+  <img src="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/banner.png?v=2" alt="Chronocarp – the rod timer for carp anglers" width="100%">
 </p>
 
 <p align="center">
