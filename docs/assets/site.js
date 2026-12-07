@@ -9,7 +9,8 @@
   if (window.matchMedia) matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyTheme);
   function pick() {
     try { var s = localStorage.getItem(KEY); if (s === 'en' || s === 'es') return s; } catch (e) { /* nada */ }
-    return 'en';                                   // inglés por defecto; el botón ES/EN guarda la elección
+    var nl = String((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+    return nl.indexOf('es') === 0 ? 'es' : 'en';   // español si el navegador está en español; si no, inglés. El botón ES/EN guarda la elección
   }
   var lang = pick();
   function apply() {
