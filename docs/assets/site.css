@@ -117,3 +117,7 @@ footer a:hover { color: var(--text); }
 html.light .sim-cta { background: radial-gradient(120% 140% at 80% 0%, rgba(34,197,94,.16), rgba(34,197,94,0) 55%), var(--card); }
 html.light .chip, html.light .faq details, html.light .card, html.light .steps li { box-shadow: 0 1px 2px rgba(0,0,0,.04); }
 html.light .brand img, html.light .dl-card img { filter: invert(1); }
+img[src^="/pairs/"] {
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1108 1168' preserveAspectRatio='none'%3E%3Crect width='540' height='1168' rx='34'/%3E%3Crect x='568' width='540' height='1168' rx='34'/%3E%3C/svg%3E");
+  -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat;
+}
