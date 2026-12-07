@@ -485,13 +485,15 @@
     document.body.appendChild(el);
     const stage = el.querySelector('.sim-stage');
     const drawAlarm = () => {
-      const h = Math.max(200, Math.min(360, (stage.clientHeight - 40) * .84));
+      const wide = SIM_ONLY && window.innerWidth >= 900;   // web en el ordenador: alarma más grande
+      const h = Math.max(200, Math.min(wide ? 560 : 360, (stage.clientHeight - 40) * .84));
       const rgb = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16)).join(',');
-      stage.innerHTML = `<span class="sim-alarm" data-simalarm="${simId}" style="${colorVars(color)};--halo:${rgb}"><span class="sim-halo"></span>${alarmHtml(simId, h, Math.min(260, window.innerWidth - 80), true)}</span>
+      stage.innerHTML = `<span class="sim-alarm" data-simalarm="${simId}" style="${colorVars(color)};--halo:${rgb}"><span class="sim-halo"></span>${alarmHtml(simId, h, wide ? 420 : Math.min(260, window.innerWidth - 80), true)}</span>
         <span class="sim-name">${ALARMS[simId].name}</span>`;
     };
     lockScroll();
     requestAnimationFrame(() => { drawAlarm(); el.classList.add('show'); });
+    if (SIM_ONLY) { let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!el.querySelector('.sim-alarm.lit')) drawAlarm(); }, 150); }); }
 
     let run = null;
     const stop = () => {
