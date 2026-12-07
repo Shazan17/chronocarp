@@ -117,7 +117,7 @@ footer a:hover { color: var(--text); }
 html.light .sim-cta { background: radial-gradient(120% 140% at 80% 0%, rgba(34,197,94,.16), rgba(34,197,94,0) 55%), var(--card); }
 html.light .chip, html.light .faq details, html.light .card, html.light .steps li { box-shadow: 0 1px 2px rgba(0,0,0,.04); }
 html.light .brand img, html.light .dl-card img { filter: invert(1); }
-img[src^="/pairs/"] {
+img[src^="/pairs/"].old {
   --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1108 1168' preserveAspectRatio='none'%3E%3Crect width='540' height='1168' rx='34'/%3E%3Crect x='568' width='540' height='1168' rx='34'/%3E%3C/svg%3E");
   -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat;
 }
@@ -139,3 +139,18 @@ img[src^="/pairs/"] {
 .support-txt p { margin: 0; color: var(--text-2); font-size: .95rem; }
 .support .btn { flex: none; }
 @media (max-width: 700px) { .support { flex-direction: column; align-items: flex-start; padding: 24px 22px; } .support .btn { width: 100%; justify-content: center; } }
+
+/* Capturas: dos móviles superpuestos e inclinados */
+.duo { position: relative; justify-self: center; width: min(100%, 500px); aspect-ratio: 1 / 1.12; margin: 10px 0; }
+.duo .ph { position: absolute; width: 46%; aspect-ratio: 540 / 1168; padding: 2.2%; border-radius: 9% / 4.2%; background: #0b0b0b;
+  box-shadow: 0 0 0 2px #2b2b2b, 0 0 0 3px #0a0a0a, 0 28px 60px rgba(0,0,0,.5); }
+.duo .scr { width: 100%; height: 100%; overflow: hidden; border-radius: 7.5% / 3.5%; background: #000; position: relative; }
+.duo .scr img { position: absolute; top: 0; height: 100%; width: 205.19%; max-width: none; left: 0; }
+.duo .ph-b .scr img { left: -105.19%; }
+.duo .ph-a { left: 7%; top: 7%; transform: rotate(-7deg); z-index: 1; }
+.duo .ph-b { right: 7%; top: 1%; transform: rotate(5deg); z-index: 2; }
+.feature.rev .duo .ph-a { left: auto; right: 7%; transform: rotate(7deg); }
+.feature.rev .duo .ph-b { right: auto; left: 7%; transform: rotate(-5deg); }
+.duo::before { content: ""; position: absolute; inset: 12% 8%; background: radial-gradient(closest-side, rgba(34,197,94,.2), rgba(34,197,94,0)); z-index: 0; pointer-events: none; }
+html.light .duo .ph { box-shadow: 0 0 0 2px #2b2b2b, 0 0 0 3px #0a0a0a, 0 24px 50px rgba(0,0,0,.25); }
+.sim-cta .duo { width: min(100%, 440px); }
