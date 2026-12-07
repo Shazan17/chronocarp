@@ -22,6 +22,22 @@
 
 <br>
 
+## 🎣 What is Chronocarp?
+
+**Chronocarp is a free Android app built by a carp angler for carp anglers.**
+
+Set up your rods, start a session and the app keeps time for every rod, even with the phone locked. When an alarm goes off, one tap logs the bite with the time, rod, bait and flavour. Land it and add the species, weight, a photo and where your bait was on the satellite map.
+
+Over time your sessions turn into real answers: which baits and combos produce, what time of day the fish feed, how water temperature affects bites and what your best spots are.
+
+- Up to 10 rods, each with its own timer and your real bite alarm
+- Bite and catch log with photos and bait position
+- Stats by bait, flavour, time of day and water temperature
+- Works offline, no account, no ads, your data stays on your phone
+- Available in 11 languages
+
+<br>
+
 ## 🧭 Full logbook or just timers
 
 The first time you open Chronocarp you choose how to use it. **Fishing logbook** gives you everything: baits, flavours, weather, carp activity, catches with photo and map, history and stats. **Simple** keeps only the rod timers: start, pause and log bites. You can switch at any time in Settings, and nothing is deleted: your sessions, bites and catches stay saved.
