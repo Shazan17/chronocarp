@@ -180,6 +180,14 @@ Spotted a translation that sounds odd? [Open an issue](https://github.com/Shazan
 
 <br>
 
+## ☕ Support Chronocarp
+
+Chronocarp is free, with no ads and no account, and it's built in my spare time. If it helps you on the bank and you'd like to support it, you can buy me a coffee.
+
+<a href="https://ko-fi.com/shazan17"><img alt="Buy me a coffee on Ko-fi" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-Ko--fi-22c55e?style=for-the-badge&logo=kofi&logoColor=white&labelColor=111111"></a>
+
+<br>
+
 ## 💬 Feedback
 
 Found a bug or have an idea? [Open an issue](https://github.com/Shazan17/chronocarp/issues). Chronocarp is made by a carp angler, for carp anglers.

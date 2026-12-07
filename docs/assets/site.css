@@ -131,3 +131,11 @@ img[src^="/pairs/"] {
 }
 @media (max-width: 380px) { .nav-links a.btn-green { display: none; } }
 .lang { width: 34px; height: 34px; padding: 0; display: grid; place-items: center; flex: none; } .theme { flex: none; }
+.support { display: flex; align-items: center; gap: 22px; padding: 26px 30px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); }
+.support-ic { width: 54px; height: 54px; flex: none; display: grid; place-items: center; border-radius: 16px; background: rgba(34,197,94,.12); color: #22c55e; }
+.support-ic svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.support-txt { flex: 1; min-width: 0; }
+.support-txt h3 { margin: 0 0 4px; font-size: 1.15rem; }
+.support-txt p { margin: 0; color: var(--text-2); font-size: .95rem; }
+.support .btn { flex: none; }
+@media (max-width: 700px) { .support { flex-direction: column; align-items: flex-start; padding: 24px 22px; } .support .btn { width: 100%; justify-content: center; } }
