@@ -130,3 +130,4 @@ img[src^="/pairs/"] {
   .nav-links a.btn-green { padding: 9px 14px; font-size: .9rem; }
 }
 @media (max-width: 380px) { .nav-links a.btn-green { display: none; } }
+.lang { width: 34px; height: 34px; padding: 0; display: grid; place-items: center; flex: none; } .theme { flex: none; }
