@@ -4740,6 +4740,7 @@
   try { if (window.I18N) I18N.start(); } catch (e) { /* sin traducción */ }
   if (SIM_ONLY) {                                        // página web del simulador: solo el simulador
     document.body.classList.add('sim-only');
+    [...document.body.children].forEach(n => { if (n.tagName !== 'SCRIPT' && n.id !== 'toast') n.style.display = 'none'; });   // oculta el resto de la app
     document.title = T('Simulador de carrera') + ' · Chronocarp';
     openRunSim();
     return;
