@@ -1806,3 +1806,14 @@ img[src$="brands/delkim.png"] { transform: translateY(-6.5%); }
 .bolo-sig { position: absolute; pointer-events: none; }
 .bolo-wrap.sign .bolo-sig { animation: boloSign 1.25s cubic-bezier(.45, .05, .55, .95) forwards; }
 @keyframes boloSign { from { clip-path: inset(0 100% 0 0); -webkit-clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); -webkit-clip-path: inset(0 0 0 0); } }
+/* Versión web del simulador (página independiente) */
+body.sim-only { background: #050505; }
+body.sim-only .sim { max-width: 480px; margin: 0 auto; overflow-y: auto; }
+body.sim-only .sim-x { display: none; }
+.sim-web { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; flex: none; }
+.sim-web-vol, .sim-web-ios { margin: 0; text-align: center; font-size: .8rem; color: #8a8a8a; }
+.sim-web-get { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #22c55e; color: #04130a; text-decoration: none; }
+.sim-web-get img { width: 40px; height: 40px; border-radius: 10px; background: #050505; padding: 4px; flex: none; }
+.sim-web-get b { display: block; font-size: .95rem; }
+.sim-web-get small { display: block; font-size: .74rem; line-height: 1.3; opacity: .85; margin-top: 2px; }
+html.light body.sim-only { background: var(--bg); }

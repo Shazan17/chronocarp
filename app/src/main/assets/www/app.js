@@ -12,6 +12,7 @@
 
 (() => {
   'use strict';
+  const SIM_ONLY = !!window.CC_SIM_ONLY;          // versión web: solo el simulador de carrera
 
   // Idioma del dispositivo (ver i18n.js). T() traduce los textos que no pasan por la pantalla.
   const LOC = (window.I18N && I18N.locale) || 'es-ES';
@@ -354,7 +355,11 @@
     return SOUND_PROFILES[brand] || SOUND_PROFILES.delkim;
   }
   function getAudio() {
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (!audioCtx) {
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* nada */ }   // iPhone: que suene aunque esté en silencio
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      try { const b = audioCtx.createBuffer(1, 1, 22050), src = audioCtx.createBufferSource(); src.buffer = b; src.connect(audioCtx.destination); src.start(0); } catch (e) { /* nada */ }
+    }
     if (audioCtx.state === 'suspended') audioCtx.resume();
     return audioCtx;
   }
@@ -471,7 +476,12 @@
       <div class="sim-tones">${toneBtns()}</div>
       <div class="sim-label">${T('Color de los LED')}</div>
       <div class="sim-colors">${ROD_COLORS.map(([n, c]) => `<button class="sim-color${c === color ? ' on' : ''}" data-simcolor="${c}" style="background:${c}" aria-label="${n}"></button>`).join('')}</div>
-      <button class="sim-prog" data-sim="prog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>${T('Programar carrera')}</button>`;
+      <button class="sim-prog" data-sim="prog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>${T('Programar carrera')}</button>${SIM_ONLY ? `
+      <div class="sim-web">
+        <p class="sim-web-vol">${T('Sube el volumen y quita el modo silencio.')}</p>
+        <a class="sim-web-get" href="https://github.com/Shazan17/chronocarp/releases" target="_blank" rel="noopener"><img src="icons/logo.png" alt=""><span><b>${T('Descarga Chronocarp para Android')}</b><small>${T('La app gratis para cronometrar tus cañas, apuntar picadas y descubrir qué cebos funcionan.')}</small></span></a>
+        <p class="sim-web-ios">${T('Próximamente en iPhone')}</p>
+      </div>` : ''}`;
     document.body.appendChild(el);
     const stage = el.querySelector('.sim-stage');
     const drawAlarm = () => {
@@ -636,7 +646,14 @@
     const PROG_DELAYS = [[15, '15 s'], [30, '30 s'], [60, '1 min'], [120, '2 min'], [300, '5 min'], [600, '10 min'], [0, 'Al azar']];
     const PROG_LENGTHS = [['toque', 'Toque'], ['carrera', 'Carrera'], ['carreron', 'Carrerón']];
     let progDelay = 60, progLen = 'carrera', prog = null;
-    const keepAwake = on => { try { if (nativeBridge && nativeBridge.setKeepAwake) nativeBridge.setKeepAwake(on); } catch (e) { /* nada */ } };
+    let wakeLock = null;
+    const keepAwake = on => {
+      try { if (nativeBridge && nativeBridge.setKeepAwake) { nativeBridge.setKeepAwake(on); return; } } catch (e) { /* nada */ }
+      try {                                                // versión web: que la pantalla no se apague
+        if (on && navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { wakeLock = l; }).catch(() => {});
+        else if (!on && wakeLock) { wakeLock.release(); wakeLock = null; }
+      } catch (e) { /* nada */ }
+    };
     const openProg = () => {
       stop();
       const sh = document.createElement('div');
@@ -704,7 +721,7 @@
   }
   function closeRunSim() {
     const el = document.querySelector('.sim');
-    if (!el) return false;
+    if (!el || SIM_ONLY) return false;
     if (el._stop) el._stop();
     el.classList.remove('show');
     setTimeout(() => el.remove(), 220);
@@ -4721,6 +4738,12 @@
   }
 
   try { if (window.I18N) I18N.start(); } catch (e) { /* sin traducción */ }
+  if (SIM_ONLY) {                                        // página web del simulador: solo el simulador
+    document.body.classList.add('sim-only');
+    document.title = T('Simulador de carrera') + ' · Chronocarp';
+    openRunSim();
+    return;
+  }
   render();
   applyUiMode();
   renderThemeList();
