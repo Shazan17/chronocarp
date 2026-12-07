@@ -479,8 +479,10 @@
       <button class="sim-prog" data-sim="prog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>${T('Programar carrera')}</button>${SIM_ONLY ? `
       <div class="sim-web">
         <p class="sim-web-vol">${T('Sube el volumen y quita el modo silencio.')}</p>
-        <a class="sim-web-get" href="https://github.com/Shazan17/chronocarp/releases" target="_blank" rel="noopener"><img src="icons/logo.png" alt=""><span><b>${T('Descarga Chronocarp para Android')}</b><small>${T('La app gratis para cronometrar tus cañas, apuntar picadas y descubrir qué cebos funcionan.')}</small></span></a>
-        <p class="sim-web-ios">${T('Próximamente en iPhone')}</p>
+        <div class="sim-web-card">
+          <a class="sim-web-get" href="https://github.com/Shazan17/chronocarp/releases" target="_blank" rel="noopener"><img src="icons/logo.png" alt=""><span><b>${T('Descarga Chronocarp para Android')}</b><small>${T('La app gratis para cronometrar tus cañas, apuntar picadas y descubrir qué cebos funcionan.')}</small></span></a>
+          <button class="sim-web-x" data-webx aria-label="${T('Cerrar')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
       </div>` : ''}`;
     document.body.appendChild(el);
     const stage = el.querySelector('.sim-stage');
@@ -493,6 +495,13 @@
     };
     lockScroll();
     requestAnimationFrame(() => { drawAlarm(); el.classList.add('show'); });
+    if (SIM_ONLY) {                                      // aviso flotante de descarga (móvil): se puede cerrar
+      const card = el.querySelector('.sim-web-card');
+      let closed = false; try { closed = sessionStorage.getItem('cc-web-cta') === '0'; } catch (e) { /* nada */ }
+      if (closed && card) card.remove(); else el.classList.add('has-cta');
+      const x = el.querySelector('[data-webx]');
+      if (x) x.addEventListener('click', e => { e.stopPropagation(); card.remove(); el.classList.remove('has-cta'); try { sessionStorage.setItem('cc-web-cta', '0'); } catch (err) { /* nada */ } });
+    }
     if (SIM_ONLY) { let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!el.querySelector('.sim-alarm.lit')) drawAlarm(); }, 150); }); }
 
     let run = null;

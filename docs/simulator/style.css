@@ -1811,7 +1811,7 @@ body.sim-only { background: #050505; }
 body.sim-only .sim { max-width: 480px; margin: 0 auto; overflow-y: auto; }
 body.sim-only .sim-x { display: none; }
 .sim-web { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; flex: none; }
-.sim-web-vol, .sim-web-ios { margin: 0; text-align: center; font-size: .8rem; color: #8a8a8a; }
+.sim-web-vol { margin: 0; text-align: center; font-size: .8rem; color: #8a8a8a; }
 .sim-web-get { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #22c55e; color: #04130a; text-decoration: none; }
 .sim-web-get img { width: 40px; height: 40px; border-radius: 10px; background: #050505; padding: 4px; flex: none; }
 .sim-web-get b { display: block; font-size: .95rem; }
@@ -1838,4 +1838,21 @@ body.sim-only > *:not(.sim):not(script):not(.toast):not(#toast) { display: none 
   body.sim-only .sim-sheet { align-items: center; justify-content: center; }
   body.sim-only .sim-sheet-card { max-width: 480px; border-radius: 24px; padding-bottom: 22px; }
   html.light body.sim-only .sim > .sim-stage { background: var(--card); border-color: var(--line); }
+}
+.sim-web-card { position: relative; }
+.sim-web-x { display: none; }
+@media (max-width: 899px) {
+  body.sim-only .sim.has-cta { padding-bottom: calc(130px + var(--safe-bottom, 0px)); }
+  body.sim-only .sim-web-card { position: fixed; left: 12px; right: 12px; bottom: calc(12px + var(--safe-bottom, 0px)); z-index: 4; max-width: 456px; margin: 0 auto; border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.55); animation: ctaIn .35s ease both .6s; }
+  body.sim-only .sim-web-get { padding-right: 46px; border-radius: 18px; }
+  body.sim-only .sim-web-x { display: grid; place-items: center; position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 10px; background: rgba(4,19,10,.14); border: 0; color: #04130a; }
+  body.sim-only .sim-web-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+}
+@keyframes ctaIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (min-width: 900px) {
+  body.sim-only .sim-web { margin-top: 40px; gap: 14px; }
+  body.sim-only .sim-web-get { padding: 18px 20px; gap: 16px; border-radius: 20px; }
+  body.sim-only .sim-web-get img { width: 48px; height: 48px; }
+  body.sim-only .sim-web-get b { font-size: 1.05rem; }
+  body.sim-only .sim-web-get small { font-size: .82rem; margin-top: 4px; }
 }
