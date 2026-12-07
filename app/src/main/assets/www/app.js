@@ -1045,7 +1045,7 @@
 
   /* ---------- Interfaz: cañas ---------- */
 
-  const $ = sel => document.querySelector(sel);
+  const $ = SIM_ONLY ? sel => document.querySelector(sel) || document.createElement('div') : sel => document.querySelector(sel);   // en la web del simulador no existe el resto de la app
   const rodsEl = $('#rods');
 
   const ICONS = {

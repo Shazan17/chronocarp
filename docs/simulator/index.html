@@ -1,19 +1,18 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <meta name="theme-color" content="#000000">
+  <title>Run simulator · Chronocarp</title>
   <meta name="description" content="Bite alarm run simulator by Chronocarp: Delkim, Fox, Nash, Sonik and ATT. Hold an alarm to fake a run or schedule one to prank your mate.">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Chronocarp</title>
+  <meta property="og:title" content="Chronocarp – bite alarm run simulator">
+  <meta property="og:description" content="Hold an alarm to fake a screaming run, or schedule one to prank your mate.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/banner.png">
   <link rel="icon" type="image/png" href="icons/favicon-48.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <script>window.CC_SIM_ONLY=true;window.CC_LANG_FALLBACK='en';</script>
-  <style>body > *:not(.sim):not(.toast):not(script) { display: none !important; }</style>
-  <link rel="stylesheet" href="style.css?v=1796634513">
+  <link rel="stylesheet" href="style.css?v=1796634683">
   <script>
     /* Aplica el tema antes de pintar para que no haya destello al abrir */
     (function () {
@@ -25,165 +24,8 @@
       } catch (e) {}
     })();
   </script>
-  <meta property="og:title" content="Chronocarp – bite alarm run simulator">
-  <meta property="og:description" content="Hold an alarm to fake a screaming run, or schedule one to prank your mate.">
-  <meta property="og:image" content="https://raw.githubusercontent.com/Shazan17/chronocarp/main/docs/banner.png">
 </head>
 <body>
-  <!-- ===== Cabecera: tiempo de sesión y acciones globales ===== -->
-  <header class="topbar">
-    <div class="brand">
-      <img src="icons/logo.png" alt="Chronocarp" class="brand-icon" id="brandLogo" role="button" aria-label="Acerca de Chronocarp">
-      <button id="sessionBtn" class="session-btn" aria-label="Cambiar nombre de la sesión">
-        <span class="session-label"><i class="live-dot"></i><span id="sessionState">Sin empezar</span><span class="sep">·</span><span id="sessionTime">00:00:00</span></span>
-        <h1><span id="sessionName">Sin nombre</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg></h1>
-      </button>
-    </div>
-    <div class="top-actions">
-      <button id="finishBtn" class="icon-btn finish-btn" title="Terminar y guardar sesión" aria-label="Terminar y guardar sesión">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>
-        <span>Terminar</span>
-      </button>
-    </div>
-  </header>
-
-  <main>
-    <!-- ===== Vista principal: tarjetas de las cañas (se generan en app.js) ===== -->
-    <section id="viewRods" class="view active" aria-label="Cañas">
-      <div id="updateBanner" class="update-banner" hidden></div>
-      <div id="backupBanner" class="update-banner backup-banner" hidden></div>
-      <div id="notifWarn" class="notif-warn" hidden></div>
-      <section id="conditions" class="conditions" aria-label="Condiciones y temperatura del agua"></section>
-      <div id="rods" class="rods"></div>
-      <button id="addRodBtn" class="btn btn-add btn-block">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> AÑADIR CAÑA <small id="rodCount">3/10</small>
-      </button>
-    </section>
-
-    <!-- ===== Vista estadísticas ===== -->
-    <section id="viewStats" class="view" aria-label="Estadísticas">
-      <div id="stats"></div>
-    </section>
-
-    <!-- ===== Vista historial ===== -->
-    <section id="viewHistory" class="view" aria-label="Historial">
-      <h3 id="summaryTitle" class="group-title">Sesión en curso</h3>
-      <div id="summary" class="summary"></div>
-      <div id="historyList" class="history-list"></div>
-
-      <button id="clearHistoryBtn" class="btn btn-danger btn-block">BORRAR TODO EL HISTORIAL</button>
-    </section>
-
-    <!-- ===== Vista configuración ===== -->
-    <section id="viewSettings" class="view" aria-label="Configuración">
-      <h3 class="group-title">Tipo de interfaz</h3>
-      <div id="uiModes" class="ui-modes"></div>
-
-      <h3 class="group-title">Picadas</h3>
-      <button id="biteAskBtn" class="switch-opt" role="switch" aria-checked="false">
-        <span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2.5h4M12 2.5V5"/><path d="M4 6.5 2.5 8M20 6.5 21.5 8"/></svg></span>
-        <span><strong>Registro diferido de picadas</strong><small>Al pulsar PICADA podrás indicar cuánto tiempo hace que se produjo, para registrarla con su hora real aunque la anotes más tarde.</small></span>
-        <span class="switch"><i></i></span>
-      </button>
-
-      <button id="muteBtn" class="switch-opt" role="switch" aria-checked="false">
-        <span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></span>
-        <span><strong>Silenciar el pitido</strong><small>Las picadas se registran igual y los LED de la alarma parpadean, pero sin sonido. La vibración se mantiene.</small></span>
-        <span class="switch"><i></i></span>
-      </button>
-
-      <h3 class="group-title">Notificaciones</h3>
-      <button id="notifBtn" class="switch-opt" role="switch" aria-checked="true">
-        <span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span>
-        <span><strong>Notificación de la sesión</strong><small>Aviso fijo con los tiempos de las cañas y botones para marcar picadas sin abrir la app. Si la quitas, los avisos de cebo agotado siguen llegando.</small></span>
-        <span class="switch"><i></i></span>
-      </button>
-
-      <h3 class="group-title">Extras</h3>
-      <button id="simBtn" class="switch-opt sim-open">
-        <span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="18" rx="2"/><circle cx="12" cy="7" r="1.4"/><path d="M4.5 9.5a7 7 0 0 0 0 5M19.5 9.5a7 7 0 0 1 0 5M2 7.5a10 10 0 0 0 0 9M22 7.5a10 10 0 0 1 0 9"/></svg></span>
-        <span><strong>Simulador de carrera</strong><small>Haz sonar una Delkim, Fox, Nash, Sonik o ATT como si fuera una carrera de verdad. Perfecto para gastar bromas a los compañeros.</small></span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-      </button>
-
-      <h3 class="group-title">Apariencia</h3>
-      <div id="themeList" class="theme-list theme-inline"></div>
-
-
-      <!-- Mapas sin conexión -->
-      <section class="backup offline-maps">
-        <h3 class="group-title">Mapas sin conexión</h3>
-        <p class="backup-info" id="zonesInfo">Guarda en casa la zona de tu pesquero y el mapa de satélite funcionará allí aunque no haya cobertura.</p>
-        <button id="zonesBtn" class="btn btn-ghost btn-block">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg> MAPAS SIN CONEXIÓN
-        </button>
-      </section>
-      <!-- Copia de seguridad (Google Drive mediante el selector de Android) -->
-      <section class="backup">
-        <h3 class="group-title">Copia de seguridad</h3>
-        <p id="backupInfo" class="backup-info">Aún no has hecho ninguna copia.</p>
-        <div class="backup-actions">
-          <button id="backupBtn" class="btn btn-pause">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8H7Z"/><path d="M12 16v-6M9.5 12.5 12 10l2.5 2.5"/></svg> GUARDAR COPIA
-          </button>
-          <button id="restoreBtn" class="btn btn-ghost">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8H7Z"/><path d="M12 10v6M9.5 13.5 12 16l2.5-2.5"/></svg> RESTAURAR
-          </button>
-        </div>
-        <p class="backup-hint">Puedes guardarla en el móvil, enviarla por WhatsApp o correo, o subirla a Drive, Dropbox u OneDrive. Para recuperar tus datos en otro móvil o tras reinstalar, pulsa RESTAURAR y abre ese archivo.</p>
-        <input id="restoreInput" type="file" accept=".json,application/json" hidden>
-      </section>
-
-      <h3 class="group-title">Información</h3>
-      <button id="aboutBtn" class="about-card">
-        <img src="icons/logo.png" alt="">
-        <span><b>Chronocarp</b><small id="aboutVersion"></small></span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-      </button>
-    </section>
-  </main>
-
-  <!-- ===== Navegación inferior ===== -->
-  <nav class="tabbar" data-active="0">
-    <button class="tab active" data-view="viewRods">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4"/></svg>
-      <span>Cañas</span>
-    </button>
-    <button class="tab" data-view="viewHistory">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-      <span>Historial <b id="historyCount" class="count">0</b></span>
-    </button>
-    <button class="tab" data-view="viewStats">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
-      <span>Estadísticas</span>
-    </button>
-    <button class="tab" data-view="viewSettings">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
-      <span>Ajustes</span>
-    </button>
-  </nav>
-
-  <!-- ===== Ventana modal (confirmaciones y renombrar) ===== -->
-  <div id="modal" class="modal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-head">
-        <h2 id="modalTitle"></h2>
-        <button id="modalClose" class="modal-x" aria-label="Cerrar" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-        </button>
-      </div>
-      <p id="modalText"></p>
-      <div id="modalSwatches" class="swatches" hidden></div>
-      <div id="modalCustom" hidden></div>
-      <input id="modalInput" type="text" maxlength="20" autocomplete="off" hidden>
-      <button id="modalExtra" class="btn btn-danger-outline modal-extra" hidden></button>
-      <div class="modal-actions">
-        <button id="modalCancel" class="btn btn-ghost">CANCELAR</button>
-        <button id="modalOk" class="btn btn-primary">ACEPTAR</button>
-      </div>
-    </div>
-  </div>
-
   <!-- ===== Aviso breve ===== -->
   <div id="toast" class="toast" hidden>
     <button id="toastClose" class="toast-x" aria-label="Cerrar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -194,21 +36,17 @@
     </span>
   </div>
 
-  <script src="i18n-en.js?v=1796634513"></script>
-  <script src="i18n-fr.js?v=1796634513"></script>
-  <script src="i18n-de.js?v=1796634513"></script>
-  <script src="i18n-it.js?v=1796634513"></script>
-  <script src="i18n-pt.js?v=1796634513"></script>
-  <script src="i18n-nl.js?v=1796634513"></script>
-  <script src="i18n-pl.js?v=1796634513"></script>
-  <script src="i18n-cs.js?v=1796634513"></script>
-  <script src="i18n-hu.js?v=1796634513"></script>
-  <script src="i18n-ro.js?v=1796634513"></script>
-  <script src="i18n.js?v=1796634513"></script>
-  <script src="baits.js?v=1796634513"></script>
-  <script src="bait-icons.js?v=1796634513"></script>
-  <script src="logo-data.js?v=1796634513"></script>
-  <script src="map.js?v=1796634513"></script>
-  <script src="app.js?v=1796634513"></script>
+  <script src="i18n-en.js?v=1796634683"></script>
+  <script src="i18n-fr.js?v=1796634683"></script>
+  <script src="i18n-de.js?v=1796634683"></script>
+  <script src="i18n-it.js?v=1796634683"></script>
+  <script src="i18n-pt.js?v=1796634683"></script>
+  <script src="i18n-nl.js?v=1796634683"></script>
+  <script src="i18n-pl.js?v=1796634683"></script>
+  <script src="i18n-cs.js?v=1796634683"></script>
+  <script src="i18n-hu.js?v=1796634683"></script>
+  <script src="i18n-ro.js?v=1796634683"></script>
+  <script src="i18n.js?v=1796634683"></script>
+  <script src="app.js?v=1796634683"></script>
 </body>
 </html>
