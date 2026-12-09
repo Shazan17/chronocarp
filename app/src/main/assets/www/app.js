@@ -4793,14 +4793,14 @@
   const TOUR_STEPS = [
     { t: 'Te enseño lo básico', d: 'Un recorrido rápido por la pantalla de las cañas. Menos de un minuto.', intro: true },
     { sel: '#addRodBtn, [data-empty="add"]', t: 'Añade tus cañas', d: 'Pulsa AÑADIR CAÑA por cada caña que montes, hasta 10. Para seguir el recorrido te añado la primera.', fx: 'add', noRods: true },
-    { sel: '#rods .rod .alarm', t: 'Personaliza tu alarma', d: 'Toca la alarma para elegir marca, modelo y color de los LED.', fx: 'alarm' },
-    { sel: '#rods .rod .rod-name', t: 'Ponle nombre a cada caña', d: 'Toca el nombre para cambiarlo: IZQUIERDA, BOYA, CERCA…' },
-    { sel: '#rods .rod [data-act="main"]', t: 'Caña al agua', d: 'Pulsa INICIAR cuando lances: el cronómetro cuenta el tiempo que la caña lleva pescando. Usa PAUSAR cuando la saques del agua.' },
-    { sel: '#rods .rod [data-act="bite"]', t: '¿Picada?', d: 'Pulsa PICADA y queda guardada con la hora, el cebo y las condiciones. Después puedes apuntar la captura con peso y foto.' },
-    { sel: '#rods .rod [data-act="bait"]', t: 'Elige el cebo', d: 'La app calcula cuánto dura según la temperatura del agua y te avisa cuando toca relanzar con cebo nuevo.' },
+    { sel: '#rods .rod .alarm', avoid: '.rod', t: 'Personaliza tu alarma', d: 'Toca la alarma para elegir marca, modelo y color de los LED.', fx: 'alarm' },
+    { sel: '#rods .rod .rod-name', avoid: '.rod', t: 'Ponle nombre a cada caña', d: 'Toca el nombre para cambiarlo: IZQUIERDA, BOYA, CERCA…' },
+    { sel: '#rods .rod [data-act="main"]', avoid: '.rod', t: 'Caña al agua', d: 'Pulsa INICIAR cuando lances: el cronómetro cuenta el tiempo que la caña lleva pescando. Usa PAUSAR cuando la saques del agua.' },
+    { sel: '#rods .rod [data-act="bite"]', avoid: '.rod', t: '¿Picada?', d: 'Pulsa PICADA y queda guardada con la hora, el cebo y las condiciones. Después puedes apuntar la captura con peso y foto.' },
+    { sel: '#rods .rod [data-act="bait"]', avoid: '.rod', t: 'Elige el cebo', d: 'La app calcula cuánto dura según la temperatura del agua y te avisa cuando toca relanzar con cebo nuevo.' },
     { sel: '#conditions', t: 'Condiciones', d: 'Tiempo, temperatura del agua y actividad de la carpa en tu zona. Tócalo para ver el detalle.' },
-    { sel: '#finishBtn', t: 'Termina la sesión', d: 'Cuando acabes de pescar, pulsa el botón rojo para cerrar la sesión y guardarla en el historial con todas sus picadas.', fx: 'finish' },
-    { sel: '.tabbar', t: 'Historial, estadísticas y ajustes', d: 'Repasa tus sesiones, mira qué cebos y horas funcionan mejor y cambia los ajustes. Puedes volver a ver este tutorial en Ajustes.' }
+    { sel: '#finishBtn', scroll: false, t: 'Termina la sesión', d: 'Cuando acabes de pescar, pulsa el botón rojo para cerrar la sesión y guardarla en el historial con todas sus picadas.', fx: 'finish' },
+    { sel: '.tabbar', scroll: false, t: 'Historial, estadísticas y ajustes', d: 'Repasa tus sesiones, mira qué cebos y horas funcionan mejor y cambia los ajustes. Puedes volver a ver este tutorial en Ajustes.' }
   ];
   const tourEl = sel => [...document.querySelectorAll(sel)].find(e => tourVisible(e)) || null;
   const tourVisible = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
@@ -4830,30 +4830,50 @@
     function place() {
       const st = steps[i];
       const el = st.sel && tourEl(st.sel);
-      if (!el) { hole.style.cssText = 'opacity:0'; tip.classList.add('center'); tip.style.top = ''; return; }
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const tw = Math.min(380, vw - 28);
+      tip.style.width = `${tw}px`;
+      if (!el) {
+        // Sin elemento: todo oscurecido y el cuadro en el centro
+        hole.style.cssText = `left:${vw / 2}px;top:${vh / 2}px;width:0;height:0`;
+        tip.classList.add('center'); tip.classList.remove('arrow-up', 'arrow-down');
+        tip.style.left = `${(vw - tw) / 2}px`; tip.style.top = '';
+        return;
+      }
       tip.classList.remove('center');
       const r = el.getBoundingClientRect(), pad = 6;
-      hole.style.cssText = `opacity:1;left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px`;
-      const vh = window.innerHeight, th = tip.offsetHeight;
-      const below = r.bottom + pad + 14, above = r.top - pad - 14 - th;
-      const top = (below + th <= vh - 10 || above < 10) ? Math.min(below, vh - th - 10) : above;
-      tip.style.top = `${Math.max(10, top)}px`;
-      const cx = Math.min(Math.max(r.left + r.width / 2, 30), window.innerWidth - 30);
-      tip.style.setProperty('--arrow-x', `${cx - tip.getBoundingClientRect().left - 8}px`);
-      tip.classList.toggle('arrow-up', top >= r.bottom);
-      tip.classList.toggle('arrow-down', top < r.top);
+      const rad = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 12;
+      hole.style.cssText = `left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px;border-radius:${rad + pad}px`;
+      // El cuadro no tapa la tarjeta de la caña entera (alarma incluida), solo se pone encima o debajo de ella
+      const box = (st.avoid && el.closest(st.avoid) || el).getBoundingClientRect();
+      const th = tip.offsetHeight, gap = 14;
+      const spaceBelow = vh - (box.bottom + gap), spaceAbove = box.top - gap;
+      let top, below;
+      if (spaceBelow >= th + 10) { top = box.bottom + gap; below = true; }
+      else if (spaceAbove >= th + 10) { top = box.top - gap - th; below = false; }
+      else { top = r.bottom + pad + gap; below = true; if (top + th > vh - 10) { top = r.top - pad - gap - th; below = false; } }
+      top = Math.max(10, Math.min(top, vh - th - 10));
+      const cx = r.left + r.width / 2;
+      const left = Math.max(14, Math.min(cx - tw / 2, vw - tw - 14));
+      tip.style.top = `${top}px`; tip.style.left = `${left}px`;
+      tip.style.setProperty('--arrow-x', `${Math.max(18, Math.min(cx - left - 8, tw - 34))}px`);
+      tip.classList.toggle('arrow-up', below);
+      tip.classList.toggle('arrow-down', !below);
     }
     function show() {
       const st = steps[i];
       const el = st.sel && tourEl(st.sel);
-      if (el && !st.sel.startsWith('.tabbar') && st.sel !== '#finishBtn') el.scrollIntoView({ block: 'center' });
+      if (el && st.scroll !== false) {
+        const box = (st.avoid && el.closest(st.avoid)) || el;
+        const r = box.getBoundingClientRect(), hdr = 84;
+        if (r.top < hdr || r.bottom > window.innerHeight - 90) window.scrollBy({ top: r.top - hdr - 6, behavior: 'instant' });
+      }
       const last = nextIdx(i + 1) === -1;
       tip.innerHTML = st.intro
         ? `<b>${T(st.t)}</b><p>${T(st.d)}</p>
            <div class="tour-actions"><button class="btn btn-ghost" data-tour="skip">${T('Ahora no')}</button><button class="btn btn-primary" data-tour="next">${T('VER TUTORIAL')}</button></div>`
         : `<b>${T(st.t)}</b><p>${T(st.d)}</p>
            <div class="tour-actions"><button class="btn btn-ghost" data-tour="skip">${T('Saltar')}</button><button class="btn btn-primary" data-tour="next">${last ? T('ENTENDIDO') : T('SIGUIENTE')}</button></div>`;
-      $('#finishBtn').classList.toggle('spot', st.fx === 'finish');
       if (st.fx === 'alarm') {
         const card = el && el.closest('.rod');
         if (card) { card.classList.add('bite-flash'); setTimeout(() => card.classList.remove('bite-flash'), 2400); }
