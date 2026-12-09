@@ -1936,3 +1936,4 @@ html.kb-open .sheet-head + .picker-label, html.kb-open .sheet-head + .bait-list 
 .tour-actions .btn { padding-left: 12px; padding-right: 12px; min-width: 0; white-space: nowrap; overflow: hidden; letter-spacing: .03em; }
 .welcome-card .btn-block { padding-left: 14px; padding-right: 14px; }
 .tab span { width: 100%; text-align: center; }
+.tab .count { display: none; }
