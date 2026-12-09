@@ -4609,7 +4609,7 @@
     }
     return false;
   }
-  const canSelfUpdate = () => !!(nativeBridge && nativeBridge.installUpdate && nativeBridge.getAppVersion);
+  const canSelfUpdate = () => !!(nativeBridge && nativeBridge.installUpdate && nativeBridge.getAppVersion) && !(nativeBridge.isStoreBuild && nativeBridge.isStoreBuild());   // en Google Play actualiza la tienda
 
   /** Notas de la versión: admite secciones por idioma ("## en", "## fr"…); si no, el texto tal cual. */
   function releaseNotes(body) {

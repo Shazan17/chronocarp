@@ -65,6 +65,11 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);          // localStorage
         s.setAllowFileAccess(true);            // cargar assets locales
         s.setMediaPlaybackRequiresUserGesture(false);
+        // Ignorar el tamano de fuente del sistema: la interfaz ya tiene sus propios tamanos
+        s.setTextZoom(100);
+        // Respetar el ancho del meta viewport (ancho minimo con zoom de pantalla alto)
+        s.setUseWideViewPort(true);
+        s.setLoadWithOverviewMode(true);
         // Fotos de capturas: <input type="file"> abre cámara o galería
         webView.setWebChromeClient(new android.webkit.WebChromeClient() {
             @Override
@@ -613,7 +618,20 @@ public class MainActivity extends Activity {
 
         /** Descarga e instala la actualización. */
         @JavascriptInterface
-        public void installUpdate(final String url) { downloadAndInstall(url); }
+        public void installUpdate(final String url) { if (!BuildConfig.STORE) downloadAndInstall(url); }
+
+        /** ¿Es la versión de Google Play? Entonces las actualizaciones las gestiona la tienda. */
+        @JavascriptInterface
+        public boolean isStoreBuild() { return BuildConfig.STORE; }
+
+        /** Ancho de pantalla en dp con el tamano de visualizacion por defecto (ignora el zoom del sistema). */
+        @JavascriptInterface
+        public int stableWidthDp() {
+            android.util.DisplayMetrics m = getResources().getDisplayMetrics();
+            int px = Math.min(m.widthPixels, m.heightPixels);
+            int dens = android.os.Build.VERSION.SDK_INT >= 24 ? android.util.DisplayMetrics.DENSITY_DEVICE_STABLE : m.densityDpi;
+            return Math.round(px * 160f / dens);
+        }
 
         /** Deja de escuchar el GPS (al cerrar el mapa). */
         @JavascriptInterface

@@ -1882,3 +1882,12 @@ body.sim-only .sim:has(.sim-sheet, .sim-black) .sim-web-card { display: none; }
 .about-card b .wordmark { height: 11.5px; margin: 2px 0 3px; }
 html.light .about-head img { filter: invert(1); }
 .about-head b .wordmark { height: 13px; margin-bottom: 4px; }
+
+/* Teclado abierto: dejar el máximo espacio para la lista y el campo de texto */
+html.kb-open .modal { padding-top: 8px; padding-bottom: 8px; }
+html.kb-open .modal-card.wide, html.kb-open .modal-card.wide.full { max-height: calc(100dvh - 16px); height: auto; }
+html.kb-open .modal-card.wide .modal-actions { display: none; }
+html.kb-open .picker-head .picker-info, html.kb-open .picker-head .mode-switch { display: none; }
+html.kb-open .sheet-head + .picker-label, html.kb-open .sheet-head + .bait-list { margin-top: 8px; }
+/* El punto del estado nunca se encoge (FUERA DEL AGUA con zoom) */
+.badge::before { flex: none; }

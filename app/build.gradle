@@ -1,20 +1,32 @@
 plugins { id 'com.android.application' }
 android {
     namespace 'com.chronocarp.app'
-    compileSdk 35
+    compileSdk 36
     defaultConfig {
         applicationId 'com.chronocarp.app'
         minSdk 26
-        targetSdk 35
-        versionCode 143
-        versionName '1.0.0'
+        targetSdk 36
+        versionCode 145
+        versionName '1.0.2'
     }
+    buildFeatures { buildConfig true }
     // Clave de firma: sus datos van en keystore.properties (no se sube a GitHub).
     // Sin ese archivo el proyecto compila igual, pero el APK sale sin la firma oficial.
+    def upFile = rootProject.file('upload.properties')
+    def up = new Properties()
+    if (upFile.exists()) upFile.withInputStream { up.load(it) }
     def ksFile = rootProject.file('keystore.properties')
     def ks = new Properties()
     if (ksFile.exists()) ksFile.withInputStream { ks.load(it) }
     signingConfigs {
+        upload {
+            if (upFile.exists()) {
+                storeFile rootProject.file(up['storeFile'])
+                storePassword up['storePassword']
+                keyAlias up['keyAlias']
+                keyPassword up['keyPassword']
+            }
+        }
         chronocarp {
             if (ksFile.exists()) {
                 storeFile rootProject.file(ks['storeFile'])
@@ -24,9 +36,15 @@ android {
             }
         }
     }
+    // Dos versiones: "web" (GitHub/chronocarp.app, con actualizador propio) y "play" (Google Play, sin él)
+    flavorDimensions 'store'
+    productFlavors {
+        web  { dimension 'store'; buildConfigField 'boolean', 'STORE', 'false'; if (ksFile.exists()) signingConfig signingConfigs.chronocarp }
+        play { dimension 'store'; buildConfigField 'boolean', 'STORE', 'true'; if (upFile.exists()) signingConfig signingConfigs.upload }
+    }
     buildTypes {
         debug { if (ksFile.exists()) signingConfig signingConfigs.chronocarp }
-        release { minifyEnabled false; if (ksFile.exists()) signingConfig signingConfigs.chronocarp }
+        release { minifyEnabled false }
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
