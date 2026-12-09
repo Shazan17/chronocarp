@@ -4793,7 +4793,7 @@
   const TOUR_STEPS = [
     { t: 'Te enseño lo básico', d: 'Un recorrido rápido por la pantalla de las cañas. Menos de un minuto.', intro: true },
     { sel: '#addRodBtn, [data-empty="add"]', t: 'Añade tus cañas', d: 'Pulsa AÑADIR CAÑA por cada caña que montes, hasta 10. Para seguir el recorrido te añado la primera.', fx: 'add', noRods: true },
-    { sel: '#rods .rod .alarm', avoid: '.rod', t: 'Personaliza tu alarma', d: 'Toca la alarma para elegir marca, modelo y color de los LED.', fx: 'alarm' },
+    { sel: '#rods .rod .alarm', t: 'Personaliza tu alarma', d: 'Toca la alarma para elegir marca, modelo y color de los LED.', fx: 'alarm' },
     { sel: '#rods .rod .rod-name', avoid: '.rod', t: 'Ponle nombre a cada caña', d: 'Toca el nombre para cambiarlo: IZQUIERDA, BOYA, CERCA…' },
     { sel: '#rods .rod [data-act="main"]', avoid: '.rod', t: 'Caña al agua', d: 'Pulsa INICIAR cuando lances: el cronómetro cuenta el tiempo que la caña lleva pescando. Usa PAUSAR cuando la saques del agua.' },
     { sel: '#rods .rod [data-act="bite"]', avoid: '.rod', t: '¿Picada?', d: 'Pulsa PICADA y queda guardada con la hora, el cebo y las condiciones. Después puedes apuntar la captura con peso y foto.' },
