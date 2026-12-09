@@ -4887,6 +4887,7 @@
         if (card) { card.classList.add('bite-flash'); setTimeout(() => card.classList.remove('bite-flash'), 2400); }
         try { biteSound(0); } catch (e) { /* nada */ }
       }
+      tip.querySelectorAll('.btn').forEach(b => fitText(b, 10));
       // La página puede moverse un poco al añadir la caña o al hacer scroll: se recoloca unas cuantas veces
       requestAnimationFrame(place);
       [150, 400, 800, 1500].forEach(ms => setTimeout(() => { if (document.body.contains(ov)) place(); }, ms));
@@ -4905,6 +4906,26 @@
     show();
     requestAnimationFrame(() => ov.classList.add('show'));
   }
+  /** Si una traducción no cabe en su sitio, se reduce la letra poco a poco antes de llegar a cortarla. */
+  function fitText(el, minPx) {
+    el.style.fontSize = '';
+    const cs = getComputedStyle(el);
+    const avail = () => el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    // Ancho real del texto (con decimales): scrollWidth redondea y deja pasar cortes de medio píxel
+    const textW = () => [...el.childNodes].reduce((w, n) => {
+      if (n.nodeType !== 3) return w;
+      const rg = document.createRange(); rg.selectNodeContents(n); return w + rg.getBoundingClientRect().width;
+    }, 0);
+    if (!el.clientWidth) return;
+    let f = parseFloat(cs.fontSize);
+    while (textW() > avail() - 1 && f > minPx) { f -= .5; el.style.fontSize = f + 'px'; }
+  }
+  function fitTabs() { document.querySelectorAll('.tab > span').forEach(sp => fitText(sp, 9.5)); }
+  window.addEventListener('resize', fitTabs);
+  // Las etiquetas se traducen después de cargar: se reajustan cada vez que cambia su texto
+  try { new MutationObserver(() => requestAnimationFrame(fitTabs)).observe($('.tabbar'), { subtree: true, childList: true, characterData: true }); } catch (e) { /* nada */ }
+  setTimeout(fitTabs, 50); setTimeout(fitTabs, 600); setTimeout(fitTabs, 2000);
+
   render();
   applyUiMode();
   renderThemeList();

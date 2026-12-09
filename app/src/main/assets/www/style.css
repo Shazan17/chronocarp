@@ -1921,3 +1921,18 @@ html.kb-open .sheet-head + .picker-label, html.kb-open .sheet-head + .bait-list 
 .tour-tip p { margin: 0 0 16px; color: var(--muted); font-size: .88rem; line-height: 1.45; }
 .tour-actions { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); gap: 10px; }
 .tour-actions .btn { width: 100%; }
+
+/* Barra inferior: margen lateral, textos que nunca se tocan y contador sobre el icono */
+.tabbar { padding-left: 8px; padding-right: 8px; column-gap: 4px; }
+.tabbar::before { width: calc((100% - 16px - (var(--tabs, 4) - 1) * 4px) / var(--tabs, 4)); }
+.tabbar[data-active="1"]::before { transform: translateX(calc(100% + 4px)); }
+.tabbar[data-active="2"]::before { transform: translateX(calc(200% + 8px)); }
+.tabbar[data-active="3"]::before { transform: translateX(calc(300% + 12px)); }
+.tab { position: relative; min-width: 0; padding: 0 4px; letter-spacing: .01em; gap: 5px; }
+.tab span { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tab .count { position: absolute; top: 5px; left: calc(50% + 7px); margin: 0; }
+.tabbar::before { left: 8px; }
+
+.tour-actions .btn { padding-left: 12px; padding-right: 12px; min-width: 0; white-space: nowrap; overflow: hidden; letter-spacing: .03em; }
+.welcome-card .btn-block { padding-left: 14px; padding-right: 14px; }
+.tab span { width: 100%; text-align: center; }
