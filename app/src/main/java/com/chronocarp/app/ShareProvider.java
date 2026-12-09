@@ -18,7 +18,7 @@ import java.io.FileNotFoundException;
  */
 public class ShareProvider extends ContentProvider {
 
-    static final String AUTHORITY = "com.chronocarp.app.share";
+    static final String AUTHORITY = BuildConfig.APPLICATION_ID + ".share";
 
     static Uri uriFor(String fileName) {
         return Uri.parse("content://" + AUTHORITY + "/" + Uri.encode(fileName));

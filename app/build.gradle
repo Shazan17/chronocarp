@@ -39,8 +39,10 @@ android {
     // Dos versiones: "web" (GitHub/chronocarp.app, con actualizador propio) y "play" (Google Play, sin él)
     flavorDimensions 'store'
     productFlavors {
-        web  { dimension 'store'; buildConfigField 'boolean', 'STORE', 'false'; if (ksFile.exists()) signingConfig signingConfigs.chronocarp }
-        play { dimension 'store'; buildConfigField 'boolean', 'STORE', 'true'; if (upFile.exists()) signingConfig signingConfigs.upload }
+        web  { dimension 'store'; buildConfigField 'boolean', 'STORE', 'false'; manifestPlaceholders = [appLabel: 'Chronocarp']; if (ksFile.exists()) signingConfig signingConfigs.chronocarp }
+        // Version de pruebas: se instala al lado de la normal y no se autoactualiza
+        dev  { dimension 'store'; applicationIdSuffix '.dev'; versionNameSuffix '-dev'; buildConfigField 'boolean', 'STORE', 'true'; manifestPlaceholders = [appLabel: 'Chronocarp DEV']; if (ksFile.exists()) signingConfig signingConfigs.chronocarp }
+        play { dimension 'store'; buildConfigField 'boolean', 'STORE', 'true'; manifestPlaceholders = [appLabel: 'Chronocarp']; if (upFile.exists()) signingConfig signingConfigs.upload }
     }
     buildTypes {
         debug { if (ksFile.exists()) signingConfig signingConfigs.chronocarp }

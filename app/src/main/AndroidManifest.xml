@@ -14,7 +14,7 @@
     </queries>
 
     <application
-        android:label="Chronocarp"
+        android:label="${appLabel}"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:theme="@style/AppTheme"
@@ -33,7 +33,7 @@
         </activity>
         <provider
             android:name=".ShareProvider"
-            android:authorities="com.chronocarp.app.share"
+            android:authorities="${applicationId}.share"
             android:exported="false"
             android:grantUriPermissions="true" />
         <receiver android:name=".BaitAlarmReceiver" android:exported="false">
