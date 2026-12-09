@@ -4826,6 +4826,7 @@
       $('#finishBtn').classList.remove('spot');
       ov.classList.remove('show'); setTimeout(() => ov.remove(), 250);
       window.removeEventListener('resize', place);
+      window.removeEventListener('scroll', place);
     }
     function place() {
       const st = steps[i];
@@ -4841,17 +4842,24 @@
         return;
       }
       tip.classList.remove('center');
-      const r = el.getBoundingClientRect(), pad = 6;
-      const rad = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 12;
+      // Rectángulo que abarca el elemento y todo lo que asoma de él (la imagen de la alarma sobresale del botón)
+      const r = [el, ...el.querySelectorAll('*')].reduce((u, n) => {
+        const b = n.getBoundingClientRect();
+        if (!b.width || !b.height) return u;
+        return { left: Math.min(u.left, b.left), top: Math.min(u.top, b.top), right: Math.max(u.right, b.right), bottom: Math.max(u.bottom, b.bottom) };
+      }, { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity });
+      r.width = r.right - r.left; r.height = r.bottom - r.top;
+      const pad = st.fx === 'alarm' ? 10 : 6;
+      const rad = st.fx === 'alarm' ? 14 : (parseFloat(getComputedStyle(el).borderTopLeftRadius) || 12);
       hole.style.cssText = `left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px;border-radius:${rad + pad}px`;
       // El cuadro no tapa la tarjeta de la caña entera (alarma incluida), solo se pone encima o debajo de ella
       const box = (st.avoid && el.closest(st.avoid) || el).getBoundingClientRect();
-      const th = tip.offsetHeight, gap = 14;
+      const th = tip.offsetHeight, gap = pad + 18;   // la flechita (unos 11 px) queda fuera del recuadro blanco
       const spaceBelow = vh - (box.bottom + gap), spaceAbove = box.top - gap;
       let top, below;
       if (spaceBelow >= th + 10) { top = box.bottom + gap; below = true; }
       else if (spaceAbove >= th + 10) { top = box.top - gap - th; below = false; }
-      else { top = r.bottom + pad + gap; below = true; if (top + th > vh - 10) { top = r.top - pad - gap - th; below = false; } }
+      else { top = r.bottom + gap; below = true; if (top + th > vh - 10) { top = r.top - gap - th; below = false; } }
       top = Math.max(10, Math.min(top, vh - th - 10));
       const cx = r.left + r.width / 2;
       const left = Math.max(14, Math.min(cx - tw / 2, vw - tw - 14));
@@ -4879,8 +4887,11 @@
         if (card) { card.classList.add('bite-flash'); setTimeout(() => card.classList.remove('bite-flash'), 2400); }
         try { biteSound(0); } catch (e) { /* nada */ }
       }
+      // La página puede moverse un poco al añadir la caña o al hacer scroll: se recoloca unas cuantas veces
       requestAnimationFrame(place);
+      [150, 400, 800, 1500].forEach(ms => setTimeout(() => { if (document.body.contains(ov)) place(); }, ms));
     }
+    window.addEventListener('scroll', place, { passive: true });
     ov.addEventListener('click', e => {
       const b = e.target.closest('[data-tour]');
       if (!b) return;
