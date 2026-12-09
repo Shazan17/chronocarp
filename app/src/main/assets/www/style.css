@@ -1891,3 +1891,15 @@ html.kb-open .picker-head .picker-info, html.kb-open .picker-head .mode-switch {
 html.kb-open .sheet-head + .picker-label, html.kb-open .sheet-head + .bait-list { margin-top: 8px; }
 /* El punto del estado nunca se encoge (FUERA DEL AGUA con zoom) */
 .badge::before { flex: none; }
+/* Bienvenida y Ajustes: las dos tarjetas de modo siempre caben en pantallas estrechas */
+.ui-modes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.ui-mode { min-width: 0; overflow: hidden; }
+.ui-text b, .ui-text small { overflow-wrap: anywhere; }
+@media (max-width: 380px) {
+  .welcome { padding-left: 10px; padding-right: 10px; }
+  .welcome-card { padding: 24px 12px 18px; }
+  .welcome-card .ui-modes { gap: 10px; }
+  .welcome-card .ui-mode { padding: 10px 10px 14px; }
+  .il2-log { padding: 8px; }
+  .il2-head { gap: 6px; }
+}
