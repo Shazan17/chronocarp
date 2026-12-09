@@ -117,6 +117,7 @@
     defaultTone: 'mid',        // tono predeterminado del pitido (clave de ALARM_TONES): medio de serie
     toneDefaultSet: true,
     alarmHintSeen: false,
+    tourSeen: false,           // tutorial visto u omitido
     uiMode: 'log',             // 'simple' (solo cronómetros) | 'log' (cuaderno de bitácora: todo)
     lastBackupAt: null,        // fecha de la última copia de seguridad guardada
     weather: null,             // último tiempo descargado (Open-Meteo)
@@ -181,6 +182,7 @@
         defaultTone: ['xlow', 'low', 'mid', 'high', 'xhigh'].includes(data.defaultTone) ? data.defaultTone : (data.toneDefaultSet ? null : 'mid'),
         toneDefaultSet: true,
         alarmHintSeen: !!data.alarmHintSeen,
+        tourSeen: !!data.tourSeen,
         lastBackupAt: data.lastBackupAt ?? null,
         weather: data.weather && data.weather.daily ? data.weather : null,
         water: Object.assign({ body: 'medium', mode: 'auto', manual: null }, data.water || {}),
@@ -1141,7 +1143,7 @@
     if (document.querySelector('.alarm-hint')) { placeAlarmHint(); return; }
     clearTimeout(alarmHintTimer);
     alarmHintTimer = setTimeout(() => {
-      if (state.alarmHintSeen || !state.rods.length || state.sessionStart || document.querySelector('.alarm-hint, .welcome, .finish-hint')) return;
+      if (state.alarmHintSeen || !state.rods.length || state.sessionStart || document.querySelector('.alarm-hint, .welcome, .finish-hint, .tour') || (FIRST_RUN && !state.tourSeen)) return;
       if (!$('#viewRods').classList.contains('active') || !$('#modal').hidden) return;
       showAlarmHint();
     }, 900);
@@ -4786,13 +4788,100 @@
     openRunSim();
     return;
   }
+
+  /* ---------- Tutorial: recorrido guiado por la pantalla de cañas ---------- */
+  const TOUR_STEPS = [
+    { t: 'Te enseño lo básico', d: 'Un recorrido rápido por la pantalla de las cañas. Menos de un minuto.', intro: true },
+    { sel: '#addRodBtn, [data-empty="add"]', t: 'Añade tus cañas', d: 'Pulsa AÑADIR CAÑA por cada caña que montes, hasta 10. Para seguir el recorrido te añado la primera.', fx: 'add', noRods: true },
+    { sel: '#rods .rod .alarm', t: 'Personaliza tu alarma', d: 'Toca la alarma para elegir marca, modelo y color de los LED.', fx: 'alarm' },
+    { sel: '#rods .rod .rod-name', t: 'Ponle nombre a cada caña', d: 'Toca el nombre para cambiarlo: IZQUIERDA, BOYA, CERCA…' },
+    { sel: '#rods .rod [data-act="main"]', t: 'Caña al agua', d: 'Pulsa INICIAR cuando lances: el cronómetro cuenta el tiempo que la caña lleva pescando. Usa PAUSAR cuando la saques del agua.' },
+    { sel: '#rods .rod [data-act="bite"]', t: '¿Picada?', d: 'Pulsa PICADA y queda guardada con la hora, el cebo y las condiciones. Después puedes apuntar la captura con peso y foto.' },
+    { sel: '#rods .rod [data-act="bait"]', t: 'Elige el cebo', d: 'La app calcula cuánto dura según la temperatura del agua y te avisa cuando toca relanzar con cebo nuevo.' },
+    { sel: '#conditions', t: 'Condiciones', d: 'Tiempo, temperatura del agua y actividad de la carpa en tu zona. Tócalo para ver el detalle.' },
+    { sel: '#finishBtn', t: 'Termina la sesión', d: 'Cuando acabes de pescar, pulsa el botón rojo para cerrar la sesión y guardarla en el historial con todas sus picadas.', fx: 'finish' },
+    { sel: '.tabbar', t: 'Historial, estadísticas y ajustes', d: 'Repasa tus sesiones, mira qué cebos y horas funcionan mejor y cambia los ajustes. Puedes volver a ver este tutorial en Ajustes.' }
+  ];
+  const tourEl = sel => [...document.querySelectorAll(sel)].find(e => tourVisible(e)) || null;
+  const tourVisible = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
+
+  function startTour() {
+    if (document.querySelector('.tour')) return;
+    closeAlarmHint(); closeFinishHint();
+    const rodsTab = document.querySelector('.tab[data-view="viewRods"]');
+    if (rodsTab && !rodsTab.classList.contains('active')) rodsTab.click();
+    const usable = st => st.intro || (st.noRods ? !state.rods.length : !!tourEl(st.sel));
+    const nextIdx = from => { for (let k = from; k < TOUR_STEPS.length; k++) if (usable(TOUR_STEPS[k])) return k; return -1; };
+    const steps = TOUR_STEPS;
+    let i = 0;
+    const ov = document.createElement('div');
+    ov.className = 'tour';
+    ov.innerHTML = '<div class="tour-hole"></div><div class="tour-tip" role="dialog" aria-modal="true" aria-live="polite"></div>';
+    document.body.appendChild(ov);
+    const hole = ov.querySelector('.tour-hole'), tip = ov.querySelector('.tour-tip');
+
+    function end(completed) {
+      if (completed) { state.alarmHintSeen = true; state.finishHintSeen = true; }
+      state.tourSeen = true; save();
+      $('#finishBtn').classList.remove('spot');
+      ov.classList.remove('show'); setTimeout(() => ov.remove(), 250);
+      window.removeEventListener('resize', place);
+    }
+    function place() {
+      const st = steps[i];
+      const el = st.sel && tourEl(st.sel);
+      if (!el) { hole.style.cssText = 'opacity:0'; tip.classList.add('center'); tip.style.top = ''; return; }
+      tip.classList.remove('center');
+      const r = el.getBoundingClientRect(), pad = 6;
+      hole.style.cssText = `opacity:1;left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px`;
+      const vh = window.innerHeight, th = tip.offsetHeight;
+      const below = r.bottom + pad + 14, above = r.top - pad - 14 - th;
+      const top = (below + th <= vh - 10 || above < 10) ? Math.min(below, vh - th - 10) : above;
+      tip.style.top = `${Math.max(10, top)}px`;
+      const cx = Math.min(Math.max(r.left + r.width / 2, 30), window.innerWidth - 30);
+      tip.style.setProperty('--arrow-x', `${cx - tip.getBoundingClientRect().left - 8}px`);
+      tip.classList.toggle('arrow-up', top >= r.bottom);
+      tip.classList.toggle('arrow-down', top < r.top);
+    }
+    function show() {
+      const st = steps[i];
+      const el = st.sel && tourEl(st.sel);
+      if (el && !st.sel.startsWith('.tabbar') && st.sel !== '#finishBtn') el.scrollIntoView({ block: 'center' });
+      const last = nextIdx(i + 1) === -1;
+      tip.innerHTML = st.intro
+        ? `<b>${T(st.t)}</b><p>${T(st.d)}</p>
+           <div class="tour-actions"><button class="btn btn-ghost" data-tour="skip">${T('Ahora no')}</button><button class="btn btn-primary" data-tour="next">${T('VER TUTORIAL')}</button></div>`
+        : `<b>${T(st.t)}</b><p>${T(st.d)}</p>
+           <div class="tour-actions"><button class="btn btn-ghost" data-tour="skip">${T('Saltar')}</button><button class="btn btn-primary" data-tour="next">${last ? T('ENTENDIDO') : T('SIGUIENTE')}</button></div>`;
+      $('#finishBtn').classList.toggle('spot', st.fx === 'finish');
+      if (st.fx === 'alarm') {
+        const card = el && el.closest('.rod');
+        if (card) { card.classList.add('bite-flash'); setTimeout(() => card.classList.remove('bite-flash'), 2400); }
+        try { biteSound(0); } catch (e) { /* nada */ }
+      }
+      requestAnimationFrame(place);
+    }
+    ov.addEventListener('click', e => {
+      const b = e.target.closest('[data-tour]');
+      if (!b) return;
+      if (b.dataset.tour === 'skip') return end(false);
+      if (steps[i].fx === 'add' && !state.rods.length) addRod();
+      const n = nextIdx(i + 1);
+      if (n === -1) return end(true);
+      i = n; requestAnimationFrame(show);
+    });
+    window.addEventListener('resize', place);
+    show();
+    requestAnimationFrame(() => ov.classList.add('show'));
+  }
   render();
   applyUiMode();
   renderThemeList();
   renderBiteAsk();
   renderNotifSwitch();
   renderMuteSwitch();
-  if (FIRST_RUN) welcomeModes();
+  if (FIRST_RUN) welcomeModes().then(() => setTimeout(startTour, 450));
+  $('#tourBtn') && $('#tourBtn').addEventListener('click', () => setTimeout(startTour, 150));
   try { $('#aboutVersion').textContent = nativeBridge && nativeBridge.getAppVersion ? T('Versión {0}', nativeBridge.getAppVersion()) : T('Acerca de Chronocarp'); } catch (e) { /* nada */ }
   setTimeout(() => window.onNativeActions(), 300);
   setTimeout(() => checkUpdates(), 1500);

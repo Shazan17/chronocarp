@@ -1903,3 +1903,20 @@ html.kb-open .sheet-head + .picker-label, html.kb-open .sheet-head + .bait-list 
   .il2-log { padding: 8px; }
   .il2-head { gap: 6px; }
 }
+
+/* Tutorial */
+.tour { position: fixed; inset: 0; z-index: 70; opacity: 0; transition: opacity .25s; }
+.tour.show { opacity: 1; }
+.tour-hole { position: fixed; border-radius: 16px; box-shadow: 0 0 0 9999px rgba(0,0,0,.74); transition: left .3s, top .3s, width .3s, height .3s, opacity .2s; pointer-events: none; }
+.tour-hole::after { content: ""; position: absolute; inset: -3px; border-radius: 18px; border: 2px solid rgba(255,255,255,.85); }
+.tour-tip { position: fixed; left: 14px; right: 14px; max-width: 380px; margin: 0 auto; padding: 18px 18px 16px; border-radius: 18px;
+  background: var(--bg-2); border: 1px solid var(--line-2); box-shadow: 0 12px 34px rgba(0,0,0,.45); transition: top .3s; }
+.tour-tip.center { top: 50% !important; transform: translateY(-50%); }
+.tour-tip.arrow-up::before, .tour-tip.arrow-down::after { content: ""; position: absolute; left: var(--arrow-x, 30px); width: 16px; height: 16px; background: var(--bg-2); transform: rotate(45deg); }
+.tour-tip.arrow-up::before { top: -8px; border-left: 1px solid var(--line-2); border-top: 1px solid var(--line-2); }
+.tour-tip.arrow-down::after { bottom: -8px; border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+.tour-step { display: block; font-size: .7rem; font-weight: 800; letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; }
+.tour-tip b { display: block; font-size: 1.02rem; margin-bottom: 6px; }
+.tour-tip p { margin: 0 0 16px; color: var(--muted); font-size: .88rem; line-height: 1.45; }
+.tour-actions { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); gap: 10px; }
+.tour-actions .btn { width: 100%; }
