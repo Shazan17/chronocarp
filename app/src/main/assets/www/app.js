@@ -1143,7 +1143,7 @@
     if (document.querySelector('.alarm-hint')) { placeAlarmHint(); return; }
     clearTimeout(alarmHintTimer);
     alarmHintTimer = setTimeout(() => {
-      if (state.alarmHintSeen || !state.rods.length || state.sessionStart || document.querySelector('.alarm-hint, .welcome, .finish-hint, .tour') || (FIRST_RUN && !state.tourSeen)) return;
+      if (state.alarmHintSeen || !state.rods.length || state.sessionStart || document.querySelector('.alarm-hint, .welcome, .finish-hint, .tour') || (TOUR_ENABLED && FIRST_RUN && !state.tourSeen)) return;
       if (!$('#viewRods').classList.contains('active') || !$('#modal').hidden) return;
       showAlarmHint();
     }, 900);
@@ -4790,6 +4790,8 @@
   }
 
   /* ---------- Tutorial: recorrido guiado por la pantalla de cañas ---------- */
+  // Desactivado en la 1.0.2: se activa en la 1.0.3
+  var TOUR_ENABLED = false;
   const TOUR_STEPS = [
     { t: 'Te enseño lo básico', d: 'Un recorrido rápido por la pantalla de las cañas. Menos de un minuto.', intro: true },
     { sel: '#addRodBtn, [data-empty="add"]', t: 'Añade tus cañas', d: 'Pulsa AÑADIR CAÑA por cada caña que montes, hasta 10. Para seguir el recorrido te añado la primera.', fx: 'add', noRods: true },
@@ -4932,8 +4934,11 @@
   renderBiteAsk();
   renderNotifSwitch();
   renderMuteSwitch();
-  if (FIRST_RUN) welcomeModes().then(() => setTimeout(startTour, 450));
-  $('#tourBtn') && $('#tourBtn').addEventListener('click', () => setTimeout(startTour, 150));
+  if (FIRST_RUN) welcomeModes().then(() => { if (TOUR_ENABLED) setTimeout(startTour, 450); });
+  if ($('#tourBtn')) {
+    $('#tourBtn').hidden = !TOUR_ENABLED;
+    $('#tourBtn').addEventListener('click', () => setTimeout(startTour, 150));
+  }
   try { $('#aboutVersion').textContent = nativeBridge && nativeBridge.getAppVersion ? T('Versión {0}', nativeBridge.getAppVersion()) : T('Acerca de Chronocarp'); } catch (e) { /* nada */ }
   setTimeout(() => window.onNativeActions(), 300);
   setTimeout(() => checkUpdates(), 1500);
