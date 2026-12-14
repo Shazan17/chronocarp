@@ -4790,8 +4790,8 @@
   }
 
   /* ---------- Tutorial: recorrido guiado por la pantalla de cañas ---------- */
-  // Desactivado en la 1.0.2: se activa en la 1.0.3
-  var TOUR_ENABLED = false;
+  // Activado desde la 1.0.3
+  var TOUR_ENABLED = true;
   const TOUR_STEPS = [
     { t: 'Te enseño lo básico', d: 'Un recorrido rápido por la pantalla de las cañas. Menos de un minuto.', intro: true },
     { sel: '#addRodBtn, [data-empty="add"]', t: 'Añade tus cañas', d: 'Pulsa AÑADIR CAÑA por cada caña que montes, hasta 10. Para seguir el recorrido te añado la primera.', fx: 'add', noRods: true },
