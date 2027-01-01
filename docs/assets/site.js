@@ -1,4 +1,4 @@
-/* Chronocarp web: idioma (inglés / español) y datos de la última versión */
+/* Chronocarp web: idioma (inglés / español) y tema */
 (function () {
   'use strict';
   var KEY = 'cc-site-lang', TKEY = 'cc-theme';
@@ -42,35 +42,7 @@
       applyTheme();
     });
     var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
-    loadRelease();
   });
-
-  /* Última versión publicada en GitHub (incluye betas) */
-  var rel = null;
-  function fmtDate(iso) {
-    try { return new Date(iso).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return iso.slice(0, 10); }
-  }
-  function paint() {
-    if (!rel) return;
-    var apk = (rel.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); })[0];
-    var v = String(rel.tag_name || '').replace(/^v/, '');
-    document.querySelectorAll('[data-rel="version"]').forEach(function (el) {
-      el.textContent = (lang === 'es' ? 'Versión ' : 'Version ') + v + (rel.prerelease ? ' beta' : '');
-    });
-    document.querySelectorAll('[data-rel="meta"]').forEach(function (el) {
-      var mb = apk ? (apk.size / 1048576).toFixed(1).replace('.', lang === 'es' ? ',' : '.') + ' MB · ' : '';
-      el.textContent = mb + fmtDate(rel.published_at) + ' · Android 8.0+';
-    });
-    if (apk) document.querySelectorAll('[data-rel="apk"]').forEach(function (a) { a.href = apk.browser_download_url; });
-  }
-  function loadRelease() {
-    if (!document.querySelector('[data-rel]')) return;
-    fetch('https://api.github.com/repos/Shazan17/chronocarp/releases?per_page=10')
-      .then(function (r) { return r.ok ? r.json() : []; })
-      .then(function (list) { rel = (list || []).filter(function (r) { return !r.draft; })[0] || null; paint(); })
-      .catch(function () { /* se queda el enlace a GitHub */ });
-  }
-  document.addEventListener('cc-lang', paint);
 })();
 
 /* Capturas: en móviles, levantar el móvil de delante cuando la pareja cruza el centro de la pantalla */

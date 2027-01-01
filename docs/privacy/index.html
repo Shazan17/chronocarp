@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <script>try{var t=localStorage.getItem("cc-theme");if(t==="light"||(!t&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.classList.add("light")}catch(e){}</script>
   <link rel="stylesheet" href="/assets/site.css?v=1796647335">
-  <script src="/assets/site.js?v=1796646642" defer></script>
+  <script src="/assets/site.js?v=1798826400" defer></script>
 </head>
 <body>
 <span hidden data-es-title="Política de privacidad · Chronocarp"></span>
@@ -31,7 +31,7 @@
       <a class="hide-m" href="/#faq" data-es="Preguntas">FAQ</a>
       <button class="theme" id="themeBtn" aria-label="Light / dark mode"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <button class="lang" id="langBtn" aria-label="Language">ES</button>
-      <a class="btn btn-green btn-sm" href="/download/" data-es="Descargar">Download</a>
+      <a class="btn btn-green btn-sm" href="https://play.google.com/store/apps/details?id=com.chronocarp.app" data-es="Descargar">Download</a>
     </nav>
   </div>
 </header>
@@ -54,7 +54,7 @@
       <li data-es="<b>Tiempo y temperatura del agua</b> (Open-Meteo): si activas la ubicación, se envían las coordenadas aproximadas para obtener la previsión."><b>Weather and water temperature</b> (Open-Meteo): if you turn on location, approximate coordinates are sent to get the forecast.</li>
       <li data-es="<b>Nombre del lugar</b> (OpenStreetMap Nominatim): las mismas coordenadas, para mostrar el nombre de la zona."><b>Place name</b> (OpenStreetMap Nominatim): the same coordinates, to show the name of the area.</li>
       <li data-es="<b>Mapa de satélite</b> (Esri World Imagery): se descargan las imágenes de la zona que estás viendo."><b>Satellite map</b> (Esri World Imagery): map tiles for the area you are viewing are downloaded.</li>
-      <li data-es="<b>Actualizaciones</b> (GitHub): la app consulta si hay una versión nueva."><b>Updates</b> (GitHub): the app checks whether a new version is available.</li>
+      <li data-es="<b>Actualizaciones</b> (GitHub): solo en la versión que se descargaba desde esta web, que consulta si hay una versión nueva. La de Google Play se actualiza desde la tienda."><b>Updates</b> (GitHub): only in the version that used to be downloaded from this website, which checks for new versions. The Google Play version is updated by the store.</li>
     </ul>
     <p data-es="Estos servicios reciben tu dirección IP como cualquier conexión web y aplican sus propias políticas de privacidad.">These services receive your IP address, as with any web request, and apply their own privacy policies.</p>
 
@@ -64,12 +64,12 @@
       <li data-es="<b>Notificaciones</b>: para la notificación de la sesión con los cronómetros y los avisos de cambio de cebo."><b>Notifications</b>: for the live session notification with your timers and bait-change reminders.</li>
       <li data-es="<b>Alarmas exactas e inicio del móvil</b>: para que los avisos lleguen a su hora aunque reinicies el teléfono."><b>Exact alarms and start on boot</b>: so reminders arrive on time even after the phone restarts.</li>
       <li data-es="<b>Vibración</b>: para las alarmas y el simulador."><b>Vibration</b>: for alarms and the simulator.</li>
-      <li data-es="<b>Instalar paquetes</b>: solo para instalar las actualizaciones de la propia app cuando tú lo aceptas."><b>Install packages</b>: only to install updates of the app itself when you accept them.</li>
+      <li data-es="<b>Instalar paquetes</b>: solo en la versión que se descargaba desde esta web, para instalar sus actualizaciones cuando tú lo aceptas. La de Google Play no lo usa."><b>Install packages</b>: only in the version that used to be downloaded from this website, to install its updates when you accept them. The Google Play version does not use it.</li>
     </ul>
     <p data-es="Las fotos de las capturas se eligen con el selector del sistema; la app no tiene acceso a tu galería completa ni a la cámara.">Catch photos are picked through the system photo picker; the app has no access to your whole gallery or to the camera.</p>
 
     <h2 data-es="Esta web">This website</h2>
-    <p data-es="chronocarp.app está alojada en GitHub Pages. No usa cookies ni publicidad. Para saber cuánta gente visita la web usamos Cloudflare Web Analytics, que cuenta visitas de forma anónima: no usa cookies, no guarda tu dirección IP y no te sigue entre webs. La app no incluye ninguna analítica. La página de descarga consulta la API pública de GitHub para mostrar la última versión.">chronocarp.app is hosted on GitHub Pages. It uses no cookies and no advertising. To know how many people visit the website we use Cloudflare Web Analytics, which counts visits anonymously: it uses no cookies, does not store your IP address and does not track you across websites. The app itself contains no analytics. The download page queries GitHub's public API to show the latest version.</p>
+    <p data-es="chronocarp.app está alojada en GitHub Pages. No usa cookies ni publicidad. Para saber cuánta gente visita la web usamos Cloudflare Web Analytics, que cuenta visitas de forma anónima: no usa cookies, no guarda tu dirección IP y no te sigue entre webs. La app no incluye ninguna analítica.">chronocarp.app is hosted on GitHub Pages. It uses no cookies and no advertising. To know how many people visit the website we use Cloudflare Web Analytics, which counts visits anonymously: it uses no cookies, does not store your IP address and does not track you across websites. The app itself contains no analytics.</p>
 
     <h2 data-es="Menores">Children</h2>
     <p data-es="Chronocarp no está dirigida a menores de 13 años y no recoge datos de nadie.">Chronocarp is not directed at children under 13 and does not collect data from anyone.</p>
@@ -87,7 +87,6 @@
       <a href="/simulator/" data-es="Simulador">Simulator</a>
       <a href="/privacy/" data-es="Privacidad">Privacy</a>
       <a href="mailto:support@chronocarp.app">support@chronocarp.app</a>
-      <a href="https://github.com/Shazan17/chronocarp">GitHub</a>
     </nav>
   </div>
 </footer>
