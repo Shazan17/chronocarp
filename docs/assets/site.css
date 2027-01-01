@@ -181,3 +181,8 @@ html.light .duo .ph { box-shadow: 0 0 0 2px #2b2b2b, 0 0 0 3px #0a0a0a, 0 24px 5
 @media (hover: none) { .duo.on .ph-b { transform: translateY(-10px) rotate(var(--hr, 0deg)); } .duo.v-tilt.on .ph-b { --hr: 5deg; } .feature.rev .duo.v-tilt.on .ph-b { --hr: -5deg; } .duo.v-fan.on .ph-b { --hr: 6deg; } .duo.v-persp.on .ph-b { transform: translateY(-10px) rotateY(-32deg) rotateZ(2deg); } .duo.v-persp.v-mirror.on .ph-b { transform: translateY(-10px) rotateY(-20deg) rotateX(8deg); } .duo.v-depth.on .ph-b { transform: translateY(-10px); } .duo .ph-a, .duo .ph-b { transition-duration: .7s; } }
 @media (max-width: 600px) { .duo.v-fan .ph-a { left: 20%; transform: rotate(-10deg); } .duo.v-fan .ph-b { left: 40%; transform: rotate(6deg); } }
 body { overflow-x: clip; }
+
+/* Insignia oficial de Google Play (la imagen trae margen arriba y abajo) */
+.gplay { display: block; flex: none; position: relative; width: 191px; height: 56px; }
+.gplay img, html.light .dl-card .gplay img { position: absolute; left: 0; top: -9px; width: 191px; height: 74px; max-width: none; border-radius: 0; filter: none; }
+@media (max-width: 640px) { .dl-card .gplay { grid-column: 1 / -1; justify-self: center; } }
