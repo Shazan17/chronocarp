@@ -185,4 +185,5 @@ body { overflow-x: clip; }
 /* Insignia oficial de Google Play (la imagen trae margen arriba y abajo) */
 .gplay { display: block; flex: none; position: relative; width: 191px; height: 56px; }
 .gplay img, html.light .dl-card .gplay img { position: absolute; left: 0; top: -9px; width: 191px; height: 74px; max-width: none; border-radius: 0; filter: none; }
+.gplay img[src*="/en_badge"], html.light .dl-card .gplay img[src*="/en_badge"] { left: -14px; top: -14px; width: 219px; height: 85px; }   /* la inglesa trae margen por los cuatro lados */
 @media (max-width: 640px) { .dl-card .gplay { grid-column: 1 / -1; justify-self: center; } }
